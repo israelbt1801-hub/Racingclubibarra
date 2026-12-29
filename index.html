@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Racing Club Ibarra</title>
+<meta name="claude:search" content="Sitio web oficial de un club de fútbol barrial en celeste y blanco, al estilo de la web de un club profesional: portada a pantalla completa con cuenta regresiva al debut, tira de partidos, noticias, tienda de camisetas y ropa del club con pedido por mensaje, números de la temporada, plantel con fichas por jugador, cuerpo técnico, galería de fotos por temporada, historia, un homenaje a un dirigente e hincha del club y logos de auspiciantes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#0A1E3A;--deep:#06121F;--cel:#6CB4EE;--blue:#2E7FC0;--bg:light-dark(#ffffff,#06121F);--soft:light-dark(#EEF4FA,#0C1C33);--card:light-dark(#ffffff,#0E2240);--ink:light-dark(#0A1E3A,#EAF2FB);--mut:light-dark(#4A5F7A,#9DB2CB);--line:light-dark(#D5E2F0,#1E3557);--win:light-dark(#1F7A4D,#5CD39A);--loss:light-dark(#B3261E,#FF8A80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}h2{font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:-1px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:72px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}.head p{margin:6px 0 0;color:var(--mut)}
+button{font:inherit;cursor:pointer}a{color:inherit}:focus-visible{outline:3px solid var(--cel);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--cel);color:var(--navy);font-weight:700;text-decoration:none;border:0}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #ffffff80}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;border-bottom:4px solid var(--cel)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;text-decoration:none;color:#fff;margin-right:auto;letter-spacing:.5px}
+.brand img{height:46px}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;padding:10px 14px;font-weight:600;font-size:15px;color:#cfe0f3;border-radius:8px}
+.nav a:hover{background:#ffffff14;color:#fff}
+@media(max-width:760px){.top .wrap{padding-block:8px}.nav{width:100%}}
+</style>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#inicio"><img src="img/escudo.png" alt="">RACING CLUB</a>
+<nav class="nav" aria-label="Secciones">
+<a href="#partidos">Partidos</a><a href="#numeros">Estadísticas</a><a href="#plantel">Plantel</a><a href="#tienda">Tienda</a><a href="#galeria">Galería</a><a href="#historia">Historia</a><a href="#auspiciantes">Sponsors</a>
+</nav>
+</div>
+</header>
+
+<style>
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;background:var(--navy) url(img/liga-hinchada.jpg) center 40%/cover;padding:0}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0A1E3A30 0%,#0A1E3A90 45%,#06121F 100%)}
+.hero .wrap{position:relative;width:100%;padding-block:64px 48px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.kick{display:inline-block;background:var(--cel);color:var(--navy);font-weight:800;font-size:14px;padding:6px 12px;border-radius:6px;margin-bottom:18px}
+.hero h1{font-size:clamp(52px,10vw,124px);font-weight:900;letter-spacing:-3px;line-height:.92;text-transform:uppercase}
+.hero p{font-size:20px;color:#d6e6f7;max-width:36ch;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.count{background:#06121Fcc;backdrop-filter:blur(8px);border:1px solid #ffffff26;border-radius:20px;padding:22px}
+.count small{color:var(--cel);font-weight:700;font-size:15px}
+.count .vs{font-size:22px;font-weight:700;margin:8px 0 2px}.count .meta{color:#b8cde4;font-size:15px}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.clock div{background:#ffffff12;border-radius:12px;text-align:center;padding:12px 4px}
+.clock strong{display:block;font-size:34px;font-weight:800;line-height:1}.clock span{font-size:12px;color:#b8cde4}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="hero" id="inicio">
+<div class="wrap">
+<div>
+<span class="kick">Temporada 2027</span>
+<h1>Vuelve el más grande</h1>
+<p>Nueva piel, mismo barrio. Racing Club debuta en la Liga Barrial San Miguel de Ibarra el 10 de enero.</p>
+<div class="cta"><a class="btn" href="#partidos">Ver calendario</a><a class="btn ghost" href="#plantel">Conoce al plantel</a></div>
+</div>
+<div class="count" aria-live="polite">
+<div style="display:flex;align-items:center;gap:12px"><img src="img/liga-san-miguel.jpg" alt="Liga San Miguel de Ibarra" style="width:52px;height:52px;object-fit:contain;background:#fff;border-radius:10px;padding:4px"><small id="cLabel">Próximo partido</small></div>
+<div class="vs">Racing Club vs <span id="nRival">…</span></div>
+<div class="meta" id="nMeta"></div>
+<div class="clock" id="clock"></div>
+</div>
+</div>
+</section>
+
+<style>
+.strip{background:var(--deep);color:#fff;padding:0 0 40px}
+.fx{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 8px}
+.fc{flex:0 0 min(84%,300px);scroll-snap-align:start;background:#0E2240;border:1px solid #1E3557;border-radius:16px;padding:18px}
+.fc small{color:var(--cel);font-weight:700}.fc .d{color:#b8cde4;font-size:14px;margin:4px 0 12px}
+.fc .t{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.fc .t b{font-size:26px;font-weight:900}
+.badge{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;color:#fff;white-space:nowrap}
+.W{background:var(--win)}.D{background:#7C8BA1}.L{background:var(--loss)}.P{background:#ffffff1a}
+</style>
+<div class="strip" aria-label="Partidos">
+<div class="wrap"><div class="fx" id="fx"></div></div>
+</div>
+
+<style>
+.news{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:18px}
+.nc{position:relative;border-radius:18px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;color:#fff;text-decoration:none;background:var(--navy)}
+.nc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.nc:hover img{transform:scale(1.04)}
+.nc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#06121Fe6)}
+.nc div{position:relative;z-index:1;padding:22px}.nc small{color:var(--cel);font-weight:700}.nc h3{font-size:26px;margin-top:6px}
+.nc.w{background:#fff}.nc.w img{object-fit:contain;padding:24px}
+@media(max-width:900px){.news{grid-template-columns:1fr}.nc{min-height:280px}}
+</style>
+<section id="noticias">
+<div class="wrap">
+<div class="head"><div><h2>Lo último</h2></div></div>
+<div class="news">
+<a class="nc w" href="#tienda"><img src="img/teaser-1001.jpg" alt="10.01: fecha de lanzamiento"><div><small>Tienda</small><h3>10.01 · Algo grande se viene</h3></div></a>
+<a class="nc" href="#partidos"><img src="img/liga-hinchada.jpg" alt="Hinchada celeste y blanca"><div><small>Liga Barrial San Miguel de Ibarra</small><h3>Arranca la temporada el 10 de enero</h3></div></a>
+<a class="nc" href="#plantel"><img src="img/plantel-foto.jpg" alt="Foto grupal del plantel de Racing Club" style="object-position:center 30%"><div><small>Plantel</small><h3>Los 24 que defienden la camiseta este año</h3></div></a>
+</div>
+</div>
+</section>
+
+
+
+<style>
+.nums{background:var(--navy);color:#fff}
+.nums .head p{color:#b8cde4}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px}
+.kpi{border-top:3px solid #ffffff30;padding-top:12px}.kpi strong{display:block;font-size:52px;font-weight:900;line-height:1}.kpi span{color:#b8cde4;font-size:15px}
+.kpi.hl{border-color:var(--cel)}.kpi.hl strong{color:var(--cel)}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px;margin-top:48px}
+.boards h3{font-size:22px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 32px;gap:12px;align-items:center;margin-bottom:10px;font-size:15px}
+.bar{height:14px;border-radius:7px;background:#ffffff1a;overflow:hidden}.bar i{display:block;height:100%;background:var(--cel);border-radius:7px}
+.row b{text-align:right}.empty{color:#b8cde4;font-size:15px;margin:0}
+.form{display:flex;gap:6px}.form b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff}
+</style>
+<style>
+.vote{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--cel);color:var(--navy);font-weight:700;text-decoration:none;border-radius:999px;padding:11px 18px;min-height:44px}.vote:hover{filter:brightness(1.08)}.vnote{color:#b8cde4;font-size:14px;margin:8px 0 0}
+</style>
+<section class="nums" id="numeros">
+<div class="wrap">
+<div class="head"><div><h2>Estadísticas 2027</h2><p>Se actualizan solas con cada resultado.</p></div></div>
+<div class="kpis" id="kpis"></div>
+<div class="boards">
+<div><h3>Goleadores</h3><div id="scorers"></div></div>
+<div><h3>Jugador del partido</h3><div id="mvps"></div><a class="vote" href="https://www.instagram.com/racing_club_ibarra/" target="_blank" rel="noopener">⭐ Vota al MVP en Instagram</a><p class="vnote">Después de cada partido abrimos la votación en nuestras historias.</p></div>
+<div><h3>Racha</h3><div class="form" id="form"></div></div>
+</div>
+</div>
+</section>
+
+<style>
+.squad{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.pc{position:relative;border:0;border-radius:18px;padding:16px;text-align:left;color:#fff;background:linear-gradient(165deg,#163A6B,#0A1E3A 65%);min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:transform .15s}
+.pc:hover{transform:translateY(-3px)}
+.pc .num{position:absolute;top:2px;right:12px;font-size:92px;font-weight:900;color:#6CB4EE40;line-height:1;letter-spacing:-4px}
+.pc .av{position:absolute;top:16px;left:16px;width:58px;height:58px;border-radius:50%;background:var(--cel);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:21px;overflow:hidden}
+.pc .av img{width:100%;height:100%;object-fit:cover}
+.pc .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.pc.f::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#06121Ff0 88%)}
+.pc.f>*:not(.ph){position:relative;z-index:1}.pc.f .num{position:absolute;z-index:1}
+.pc.f .num{top:10px;right:14px;font-size:52px;letter-spacing:-2px;color:#0B2A5BE6;text-shadow:0 0 6px #ffffff80}
+
+.pc.f{min-height:0;aspect-ratio:3/4}
+.dh .pp{position:absolute;right:0;bottom:0;height:100%;width:52%;object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.pc small{color:var(--cel);font-weight:700}.pc h3{font-size:21px;margin-top:2px;text-transform:uppercase}
+.pc .st{display:flex;gap:14px;margin-top:10px;font-size:12px;color:#b8cde4}.pc .st b{color:#fff;font-size:16px;display:block}
+.pc.f{padding:8px 11px 9px}.pc.f::after{background:linear-gradient(180deg,transparent 66%,#06121Fe8 94%)}.pc.f small{font-size:10px;line-height:1}.pc.f h3{font-size:15px;line-height:1.05;margin-top:1px}.pc.f .st{gap:10px;margin-top:3px;font-size:9px;line-height:1.1}.pc.f .st b{font-size:12px;display:inline;margin-right:2px}
+.staff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px;max-width:820px}
+@media(max-width:640px){.staff{gap:8px}.staff .stx{padding:10px 10px 12px!important}.staff small{font-size:11px}.staff b{font-size:15px!important;line-height:1.15}.staff .slg{max-width:100%!important;max-height:34px!important;padding:4px 6px!important;margin-top:8px!important}.staff .go{font-size:11px!important}.staff .sfi{font-size:34px!important}}
+.staff div{background:var(--soft);border-radius:16px;padding:20px}.staff small{color:var(--blue);font-weight:700}.staff b{display:block;font-size:22px;margin-top:4px}
+.staff .stc{display:flex;flex-direction:column;padding:0;overflow:hidden;color:inherit;text-decoration:none;background:var(--soft);border-radius:16px;transition:transform .15s}a.stc:hover,.stb:hover{transform:translateY(-2px)}.stb{border:0;font:inherit;text-align:left;cursor:pointer;width:100%}
+.staff .sf{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;display:block}.staff .sfi{display:grid;place-items:center;background:linear-gradient(165deg,#163A6B,#0A1E3A);color:#6CB4EE;font-size:64px;font-weight:900}
+.staff .stx{padding:18px 20px 20px;display:block}.staff .slg{display:block;max-width:170px;max-height:56px;object-fit:contain;margin-top:14px;background:#fff;border-radius:10px;padding:8px 12px}.staff .go{display:block;margin-top:10px;font-size:13px;font-weight:700;color:var(--blue)}
+a.stl{color:inherit;text-decoration:none;display:block;transition:transform .15s}a.stl:hover{transform:translateY(-2px)}a.stl .go{display:block;margin-top:8px;font-size:13px;font-weight:700;color:var(--blue)}
+.inj{position:absolute;top:14px;left:14px;z-index:2;width:34px;height:34px;border-radius:9px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px #0005}.inj::before,.inj::after{content:"";position:absolute;background:#D7192A;border-radius:2px}.inj::before{width:20px;height:6px}.inj::after{width:6px;height:20px}
+.pc .inj,.pc.f .inj{position:absolute;top:14px;left:14px;z-index:2;background:none;box-shadow:none;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 1px 2px #0006)}.pc .inj::before{width:26px;height:8px}.pc .inj::after{width:8px;height:26px}.injt{display:inline-flex;align-items:center;gap:8px;margin-top:8px;background:#D7192A;color:#fff;font-weight:700;font-size:13px;padding:5px 11px;border-radius:99px}
+.injt.ok{background:#1E9E55}.pfs[hidden],#pdFotosH[hidden]{display:none}
+.pfs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.pfs img{cursor:zoom-in}
+#lb{padding:0;border:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff}
+#lb::backdrop{background:#000}
+#lbT{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#lbT::-webkit-scrollbar{display:none}
+#lbT figure{flex:0 0 100%;height:100%;margin:0;scroll-snap-align:center;display:grid;place-items:center}
+#lbT img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.lbbar{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(#000a,#0000)}
+.lbbar button,.lbnav{border:0;border-radius:999px;background:#ffffff22;color:#fff;font:inherit;font-weight:700;min-height:44px;min-width:44px;padding:0 14px;backdrop-filter:blur(6px)}
+#lbN{font-weight:700}.lbnav{position:absolute;top:50%;transform:translateY(-50%);font-size:26px;padding:0}#lbP{left:12px}#lbX{right:12px}
+@media(hover:none){.lbnav{display:none}}
+#lbMsg{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:#000c;padding:8px 14px;border-radius:10px;font-size:14px}
+.pfs img{flex:0 0 44%;width:44%;aspect-ratio:3/4;object-fit:cover;object-position:center 20%;border-radius:12px;display:block;scroll-snap-align:start}
+.sub{font-size:24px;font-weight:800;margin:44px 0 0}
+</style>
+<section id="plantel">
+<div class="wrap">
+<div class="head"><div><h2>Plantel 2027</h2><p>Toca a un jugador para ver su ficha, su historia y sus números.</p></div></div>
+<p class="sub">Cuerpo técnico</p>
+<div class="staff" id="staff" style="margin:14px 0 40px"></div>
+<div class="squad" id="squad"></div>
+</div>
+</section>
+
+<style>
+dialog{border:0;border-radius:24px;padding:0;max-width:560px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0008}
+dialog::backdrop{background:#06121Fcc}
+.dh{background:linear-gradient(165deg,#163A6B,#0A1E3A);color:#fff;padding:30px 28px;position:relative;overflow:hidden;min-height:170px}
+.dh .num{position:absolute;right:20px;top:-6px;font-size:140px;font-weight:900;color:#6CB4EE40;line-height:1}
+.dh h3{font-size:34px;text-transform:uppercase;position:relative}.dh p{margin:6px 0 0;color:var(--cel);font-weight:600;position:relative}
+.db{padding:24px 28px 28px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.stats div{background:var(--soft);border-radius:12px;padding:10px;text-align:center}.stats strong{display:block;font-size:26px;font-weight:800}.stats span{font-size:12px;color:var(--mut)}
+.close{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:22px}
+.db h4{font-size:17px;margin:0 0 6px}.db p,.db .g{margin:0 0 16px;color:var(--mut)}
+</style>
+<dialog id="lb" aria-label="Foto ampliada">
+<div id="lbT"></div>
+<div class="lbbar"><button type="button" id="lbC" aria-label="Cerrar">✕</button><span id="lbN"></span><button type="button" id="lbD">⬇ Descargar</button></div>
+<button class="lbnav" type="button" id="lbP" aria-label="Anterior">‹</button><button class="lbnav" type="button" id="lbX" aria-label="Siguiente">›</button>
+<p id="lbMsg" hidden></p>
+</dialog>
+<dialog id="sd" aria-labelledby="sdName"><div class="db" style="padding-top:22px"><button class="close" type="button" onclick="this.closest('dialog').close()" aria-label="Cerrar" style="position:absolute;top:12px;right:12px">×</button><small id="sdRol" style="color:var(--blue);font-weight:700"></small><h3 id="sdName" style="font-size:26px;margin:2px 0 14px"></h3><h4>Fotos <span style="font-weight:500;color:var(--mut);font-size:13px">· desliza →</span></h4><div class="pfs" id="sdFotos"></div></div></dialog>
+<dialog id="pd" aria-labelledby="pdName">
+<div class="dh"><button class="close" type="button" id="pdClose" aria-label="Cerrar">×</button><span class="num" id="pdNum"></span><h3 id="pdName"></h3><p id="pdPos"></p><span class="injt" id="pdInj"></span></div>
+<div class="db"><div class="stats" id="pdStats"></div><h4>Su historia</h4><p id="pdBio"></p><h4 id="pdFotosH" hidden>Fotos <span style="font-weight:500;color:var(--mut);font-size:13px">· desliza →</span></h4><div class="pfs" id="pdFotos" hidden></div><h4>Goles en la temporada</h4><div class="g" id="pdGoals"></div></div>
+</dialog>
+
+<style>
+.alls{background:var(--soft)}
+.match{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden}
+.match summary{list-style:none;display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;cursor:pointer}
+.match summary::-webkit-details-marker{display:none}
+.date{font-weight:800;line-height:1.1}.date span{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.rival{font-weight:700;font-size:18px}.rival span{display:block;font-size:14px;color:var(--mut);font-weight:400}
+.score{font-weight:900;font-size:24px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.match .P{background:transparent;color:var(--mut);border:1px solid var(--line)}
+.detail{padding:0 18px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;color:var(--mut)}
+.detail h3{font-size:15px;color:var(--ink);margin-bottom:6px}.detail ul{margin:0;padding-left:18px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs img{width:96px;height:72px;object-fit:cover;border-radius:8px}
+@media(max-width:560px){.match summary{grid-template-columns:64px minmax(0,1fr)}.score{grid-column:2}}
+</style>
+<section class="alls" id="partidos">
+<div class="wrap">
+<div class="head"><div><h2>Calendario y resultados</h2><p id="temp"></p></div><a href="https://lsmi.com.ec" target="_blank" rel="noopener" aria-label="Sitio oficial de la Liga San Miguel de Ibarra"><img src="img/liga-san-miguel.jpg" alt="Liga San Miguel de Ibarra 2025 – 2029" style="width:120px;border-radius:14px;background:#fff;border:1px solid var(--line)"></a></div>
+<div id="matches"></div>
+</div>
+</section>
+
+<style>
+.shop{background:var(--soft)}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.cats button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600}
+.cats button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.pr{border:0;padding:0;text-align:left;background:var(--card);color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column}
+.pr .im{background:#fff;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}.pr .im img{width:100%;height:100%;object-fit:contain;transition:transform .25s}
+.pr:hover .im img{transform:scale(1.05)}
+.pr div.t{padding:14px 16px 18px}.pr small{color:var(--blue);font-weight:700}.pr h3{font-size:18px;margin:4px 0 6px}.pr b{font-size:17px}
+.cartbar{position:sticky;bottom:16px;z-index:5;margin-top:24px;display:none;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 12px 30px #0006}
+.cartbar.on{display:flex}
+.pd2 .gl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#fff}.pd2 .gl img{flex:0 0 100%;scroll-snap-align:start;width:100%;max-height:48vh;object-fit:contain}
+.pd2 form{padding:20px 24px 24px;display:grid;gap:14px}
+.pd2 h3{font-size:26px}.pd2 .mut{color:var(--mut);margin:0}
+.fld{display:grid;gap:6px}.fld label{font-weight:600;font-size:15px}
+.fld input,.fld select{font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}.sizes button{min-width:52px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.sizes button[aria-pressed=true]{background:var(--cel);color:var(--navy);border-color:var(--cel)}
+.cl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.cl li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}
+.cl button{border:0;background:transparent;color:var(--loss);font-weight:600;min-height:44px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}.btn.alt{background:var(--navy);color:#fff}
+.note{font-size:14px;color:var(--mut)}
+</style>
+<style>
+.soon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.soonimg{background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line)}.soonimg img{display:block;width:100%}
+.soon h2{margin:8px 0 12px}.soon p{font-size:18px;color:var(--mut);max-width:44ch}
+.sclock{display:flex;gap:10px;margin:22px 0}.sclock div{background:var(--navy);color:#fff;border-radius:14px;padding:12px 0;min-width:72px;text-align:center}.sclock b{display:block;font-size:30px;line-height:1}.sclock small{font-size:12px;color:#b8cde4}
+@media(max-width:760px){.soon{grid-template-columns:1fr;gap:24px}}
+</style>
+<section class="shop" id="tienda">
+<div class="wrap soon">
+<div class="soonimg"><img src="img/teaser-1001.jpg" alt="Camiseta tapada con la fecha 10.01" loading="lazy"></div>
+<div>
+<span class="kick" style="color:var(--blue)">Tienda oficial</span>
+<h2>Espérala muy pronto</h2>
+<p>La nueva piel se queda guardada hasta el lanzamiento. Nadie la ha visto todavía y así seguirá hasta el <b>10 de enero de 2027</b>.</p>
+<div class="sclock" id="sClock" aria-live="polite"></div>
+<a class="btn" id="soonWa" href="#" target="_blank" rel="noopener">Avísame cuando salga</a>
+</div>
+<div hidden><div id="cats"></div><div id="prods"></div><div id="cartbar"><span id="cartTxt"></span><button type="button" id="cartOpen"></button></div></div>
+</div>
+</section>
+
+<dialog id="prd" class="pd2" aria-labelledby="prName">
+<button class="close" type="button" id="prClose" aria-label="Cerrar" style="background:#0A1E3A99">×</button>
+<div class="gl" id="prImgs"></div>
+<form id="prForm">
+<div><h3 id="prName"></h3><p class="mut" id="prDesc"></p><p style="margin:6px 0 0;font-weight:700" id="prPrice"></p></div>
+<div class="fld"><span style="font-weight:600;font-size:15px">Talla</span><div class="sizes" id="prSizes" role="group" aria-label="Talla"></div></div>
+<div id="prPers" class="two">
+<div class="fld"><label for="fName">Nombre en la espalda (opcional)</label><input id="fName" maxlength="14" autocomplete="off"></div>
+<div class="fld"><label for="fNum">Número</label><input id="fNum" inputmode="numeric" maxlength="2" autocomplete="off"></div>
+</div>
+<div class="fld" style="max-width:160px"><label for="fQty">Cantidad</label><input id="fQty" type="number" min="1" max="30" value="1"></div>
+<div class="acts"><button class="btn" type="submit">Agregar al pedido</button></div>
+<p class="note" id="prMsg" aria-live="polite"></p>
+</form>
+</dialog>
+
+<dialog id="cart" aria-labelledby="cartH">
+<div class="dh"><button class="close" type="button" id="cartClose" aria-label="Cerrar">×</button><h3 id="cartH">Tu pedido</h3><p>Envíalo y te respondemos con precio, pago y entrega.</p></div>
+<div class="db" style="display:grid;gap:16px">
+<ul class="cl" id="cartList"></ul>
+<div class="fld"><label for="fWho">Tu nombre</label><input id="fWho" autocomplete="name"></div>
+<div class="acts" id="cartActs"></div>
+<p class="note" id="cartMsg" aria-live="polite"></p>
+</div>
+</dialog>
+
+<style>
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal figure{flex:0 0 min(80%,380px);margin:0;scroll-snap-align:start;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.gal figcaption{padding:12px 16px;color:var(--navy);font-weight:600}
+.galnav{display:flex;gap:8px}.galnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px}
+</style>
+<style>
+.ibp{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;background:var(--navy);color:#fff;text-decoration:none;border-radius:18px;padding:20px 24px;transition:transform .15s}.ibp:hover{transform:translateY(-3px)}.ibp small{display:block;color:var(--cel);font-weight:700}.ibp b{display:block;font-size:22px;line-height:1.2}.ibp .d{display:block;color:#b8cde4;font-size:15px}.ibp .go{background:var(--cel);color:var(--navy);font-weight:700;border-radius:999px;padding:10px 18px}
+</style>
+<section id="galeria">
+<div class="wrap">
+<div class="head"><div><h2>Galería</h2><p>Las fotos de cada temporada, desde la cancha.</p></div><div class="galnav"><button type="button" id="gPrev" aria-label="Anterior">‹</button><button type="button" id="gNext" aria-label="Siguiente">›</button></div></div>
+<div class="cats" id="albs" role="group" aria-label="Elegir álbum"></div>
+<div class="gal" id="gal" tabindex="0" aria-label="Galería de fotos"></div>
+<a class="ibp" href="https://israelbuitronphoto.com/?app=1" target="_blank" rel="noopener"><span><small>Fotografía oficial</small><b>Todas las fotos de cada partido</b><span class="d">Encuéntrate y descarga tus fotos en Israel Buitrón Photo</span></span><span class="go">Ver galería completa →</span></a>
+</div>
+</section>
+
+<style>
+.hist{background:var(--navy);color:#fff}
+.tl{border-left:3px solid var(--cel);padding-left:26px;display:grid;gap:26px;max-width:760px}
+.tl div{position:relative}.tl div::before{content:"";position:absolute;left:-35px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--navy);border:3px solid var(--cel)}
+.tl b{font-size:22px;display:block}.tl p{margin:4px 0 0;color:#b8cde4}
+.partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.brandk{display:flex;align-items:center;gap:24px;background:var(--navy);color:#fff;text-decoration:none;border-radius:20px;padding:24px 28px;transition:transform .15s}.brandk:hover{transform:translateY(-3px)}
+.brandk small{color:var(--cel);font-weight:700;display:block}.brandk b{display:block;font-size:30px;line-height:1.1}.brandk #marcaD{display:block;color:#b8cde4}.brandk .go{display:block;margin-top:6px;color:var(--cel);font-weight:700}
+.partners a{text-decoration:none;transition:transform .15s,box-shadow .15s}.partners a:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0A1E3A22}
+.partners .go{display:block;margin-top:4px;color:#2E7FC0;font-weight:700}
+.partners figure,.partners a{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;min-height:160px}
+.partners img{max-width:100%;max-height:84px;object-fit:contain}
+.partners figcaption{font-size:13px;color:#4A5F7A;text-align:center}
+.partners .main{grid-column:1/-1;flex-direction:row;justify-content:center;gap:28px;min-height:150px}.partners .main img{max-height:110px;max-width:360px}
+.partners .main figcaption{font-size:15px;text-align:left}.partners .main b{display:block;color:#0A1E3A;font-size:20px}
+footer{background:var(--deep);color:#b8cde4;padding:44px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer .f{display:flex;align-items:center;gap:14px}footer img{height:60px}footer b{color:#fff;font-size:22px;display:block}
+</style>
+<style>
+.palm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 32px}.palm div{background:#FFFFFF10;border:1px solid #6CB4EE40;color:#fff;border-radius:18px;padding:18px}.palm b{display:block;font-size:44px;line-height:1;color:var(--cel)}.palm span{display:block;font-weight:700;font-size:18px;margin-top:6px}.palm small{display:block;color:#b8cde4;font-size:13px;margin-top:2px}@media(max-width:760px){.palm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tl .lg{display:inline-block;background:var(--cel);color:var(--navy);font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px;margin:4px 0 2px}
+</style>
+<section class="hist" id="historia">
+<div class="wrap">
+<div class="head"><div><h2>Nuestra historia</h2></div></div>
+<div class="palm" id="palm"></div>
+<div class="tl" id="tl"></div>
+</div>
+</section>
+<style>
+.mb{background:var(--deep);color:#fff}
+.mbg{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:48px;align-items:center}
+.mbg .ph{border-radius:22px;overflow:hidden;background:#fff;aspect-ratio:3/4}.mbg .ph img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.mb small{color:var(--cel);font-weight:700;font-size:15px}
+.mb h2{font-size:clamp(40px,6vw,68px);margin:8px 0 4px}
+.mb .yrs{font-size:clamp(32px,5vw,52px);font-weight:300;color:var(--cel);margin:0 0 22px}
+.mb p{color:#cfe0f3;font-size:18px;max-width:58ch;margin:0 0 14px}
+.mbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:40px}
+.mbs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
+@media(max-width:820px){.mbg{grid-template-columns:1fr}.mbg .ph{max-width:360px}}
+</style>
+<section class="mb" id="marcelo">
+<div class="wrap">
+<div class="mbg">
+<div class="ph"><img src="img/marcelo-club.jpg" alt="Marcelo Buitrón alentando a Racing desde el banco" style="object-position:center top"></div>
+<div>
+<small>Siempre con nosotros</small>
+<h2>Marcelo Buitrón</h2>
+<p class="yrs">1961 – ∞</p>
+<p>Hincha y dirigente de Racing Club. Lo vimos al borde de la cancha, en el banco, en las celebraciones y en cada esfuerzo para que el club saliera adelante.</p>
+<p>En 2026 nos dejó, pero no se fue. Desde esta temporada, su año de nacimiento viaja en la camiseta junto al infinito, porque para Racing, Marcelo juega todos los partidos con nosotros.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="auspiciantes">
+<div class="wrap">
+<div class="head"><div><h2>Nos visten</h2><p>La marca de nuestra indumentaria y los sponsors que hacen grande a Racing.</p></div></div>
+<a class="brandk" id="marca" href="#" target="_blank" rel="noopener"><img src="img/alesport.png" alt="" style="width:110px;height:110px;flex:none;display:block"><span><small>Marca oficial</small><b id="marcaN"></b><span id="marcaD"></span><span class="go">Ver redes →</span></span></a>
+<p class="sub" style="margin:36px 0 14px">Sponsors</p>
+<div class="partners" id="sp"></div>
+</div>
+</section>
+<footer>
+<div class="wrap">
+<div class="f"><img src="img/escudo.png" alt=""><div><b>#ElMásGrande</b>Racing Club · Ibarra, Ecuador</div></div>
+<a href="https://www.instagram.com/racing_club_ibarra/" style="color:#fff;font-weight:600">Instagram @racing_club_ibarra</a>
+</div>
+</footer>
+
+<script>
+
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const parse = (d, h) => { const [y,m,dd] = d.split('-').map(Number); const [hh,mm] = (h||'00:00').split(':').map(Number); return new Date(y, m-1, dd, hh, mm); };
+const fmt = d => { const x = parse(d); return x.getDate() + ' ' + MES[x.getMonth()]; };
+const res = p => p.gf > p.gc ? 'W' : p.gf < p.gc ? 'L' : 'D';
+const RL = {W:'G', D:'E', L:'P'}, RN = {W:'Ganado', D:'Empate', L:'Perdido', P:'Próximo'};
+let D, P = {};
+
+function stats(id) {
+  const s = {pj:0, g:0, mvp:0, goles:[]};
+  for (const m of D.partidos) {
+    if (m.estado !== 'jugado') continue;
+    if ((m.titulares||[]).includes(id)) s.pj++;
+    for (const g of m.goles||[]) if (g.j === id) { s.g++; s.goles.push({rival:m.rival, fecha:m.fecha, min:g.min}); }
+    if (m.mvp === id) s.mvp++;
+  }
+  return s;
+}
+const sorted = () => [...D.partidos].sort((a,b) => a.fecha.localeCompare(b.fecha));
+
+function renderNext() {
+  const n = sorted().filter(m => m.estado === 'programado')[0];
+  if (!n) { $('nRival').textContent = 'por confirmar'; return; }
+  $('cLabel').textContent = (n.fase || 'Próximo partido') + ' · ' + D.temporada;
+  $('nRival').textContent = n.rival;
+  $('nMeta').textContent = fmt(n.fecha) + ' · ' + (n.hora || 'Hora por confirmar') + ' · ' + n.cancha;
+  const t = parse(n.fecha, n.hora);
+  const tick = () => {
+    const s = Math.max(0, Math.floor((t - new Date())/1000));
+    $('clock').innerHTML = [[Math.floor(s/86400),'días'],[Math.floor(s%86400/3600),'horas'],[Math.floor(s%3600/60),'min'],[s%60,'seg']].map(([a,b]) => '<div><strong>'+a+'</strong><span>'+b+'</span></div>').join('');
+  };
+  tick(); setInterval(tick, 1000);
+}
+
+function card(m) {
+  const pl = m.estado === 'jugado', r = pl ? res(m) : 'P';
+  return '<div class="fc"><small>'+esc(m.fase||'Liga San Miguel')+'</small><div class="d">'+esc(fmt(m.fecha))+' · '+esc(m.hora||'Hora por confirmar')+'</div><div class="t"><span>'+(m.local?'vs ':'@ ')+esc(m.rival)+'</span>'+(pl?'<b>'+esc(m.gf)+'-'+esc(m.gc)+'</b>':'')+'</div><div style="margin-top:12px"><span class="badge '+r+'">'+RN[r]+'</span></div></div>';
+}
+
+function renderMatches() {
+  const list = sorted();
+  $('fx').innerHTML = list.map(card).join('');
+  $('matches').innerHTML = list.map(m => {
+    const pl = m.estado === 'jugado', r = pl ? res(m) : 'P';
+    const goles = (m.goles||[]).map(g => '<li>'+esc(P[g.j]?.nombre||'—')+' · '+esc(g.min)+'\'</li>').join('') || '<li>Sin goles</li>';
+    const fotos = (m.fotos||[]).map(f => '<img src="'+esc(f)+'" alt="Foto del partido">').join('');
+    return '<details class="match"><summary><div class="date">'+esc(fmt(m.fecha))+'<span>'+esc(m.hora||'Por confirmar')+'</span></div><div class="rival">'+(m.local?'vs ':'@ ')+esc(m.rival)+'<span>'+esc(m.fase||'')+' · '+esc(m.cancha)+'</span></div><div class="score">'+(pl?esc(m.gf)+' - '+esc(m.gc):'')+'<span class="badge '+r+'">'+RN[r]+'</span></div></summary>'
+      + (pl ? '<div class="detail"><div><h3>Goles de Racing</h3><ul>'+goles+'</ul></div><div><h3>Jugador del partido</h3>'+esc(P[m.mvp]?.nombre||'Por votar')+'</div>'+(fotos?'<div><h3>Fotos</h3><div class="thumbs">'+fotos+'</div></div>':'')+'</div>' : '<div class="detail"><div>Rival, hora y cancha se confirman con el calendario oficial de la liga.</div></div>')
+      + '</details>';
+  }).join('');
+}
+
+function renderNums() {
+  const pl = sorted().filter(m => m.estado === 'jugado');
+  const k = {pj:pl.length, g:0, e:0, p:0, gf:0, gc:0};
+  for (const m of pl) { k.gf += m.gf; k.gc += m.gc; const r = res(m); if (r==='W') k.g++; else if (r==='D') k.e++; else k.p++; }
+  const dif = k.gf - k.gc;
+  $('kpis').innerHTML = [[k.g*3+k.e,'puntos',1],[k.pj,'jugados'],[k.g,'ganados'],[k.e,'empatados'],[k.p,'perdidos'],[k.gf,'goles a favor',1],[k.gc,'goles en contra'],[(dif>0?'+':'')+dif,'diferencia']]
+    .map(([v,l,h]) => '<div class="kpi'+(h?' hl':'')+'"><strong>'+esc(v)+'</strong><span>'+l+'</span></div>').join('');
+  const board = (key, el, txt) => {
+    const rows = D.jugadores.map(j => ({j, v: stats(j.id)[key]})).filter(x => x.v > 0).sort((a,b) => b.v-a.v).slice(0,6);
+    const max = rows[0]?.v || 1;
+    $(el).innerHTML = rows.map(x => '<div class="row"><span>'+esc(x.j.nombre)+'</span><div class="bar"><i style="width:'+(x.v/max*100)+'%"></i></div><b>'+x.v+'</b></div>').join('') || '<p class="empty">'+txt+'</p>';
+  };
+  board('g','scorers','El primer gol de la temporada llega el 10 de enero.');
+  board('mvp','mvps','La hinchada vota al jugador del partido en las historias de Instagram.');
+  $('form').innerHTML = pl.slice(-5).map(m => { const r = res(m); return '<b class="'+r+'" title="'+esc(m.rival)+' '+m.gf+'-'+m.gc+'">'+RL[r]+'</b>'; }).join('') || '<p class="empty">Los últimos 5 resultados aparecerán aquí.</p>';
+}
+
+function renderSquad() {
+  const card = j => { const s = stats(j.id), ini = j.nombre.split(' ').map(w => w[0]).slice(0,2).join('');
+    return '<button type="button" class="pc'+(j.foto?' f':'')+'" data-id="'+esc(j.id)+'">'+(j.foto?'<img class="ph" src="'+esc(j.foto)+'" alt="'+esc(j.nombre)+'" loading="lazy">':'')+'<span class="num">'+esc(j.numero)+'</span>'+(j.foto?'':'<span class="av">'+esc(ini)+'</span>')+(j.lesionado?'<span class="inj" role="img" aria-label="Lesionado" title="Lesionado"></span>':'')+'<small>'+esc(j.pos || ('#'+j.numero))+'</small><h3>'+esc(j.nombre)+'</h3><span class="st"><span><b>'+s.pj+'</b>PJ</span><span><b>'+s.g+'</b>Goles</span><span><b>'+s.mvp+'</b>MVP</span></span></button>'; };
+  const groups = [['Portero','Porteros'],['Defensa','Defensas'],['Mediocampista','Mediocampistas'],['Delantero','Delanteros']];
+  const known = groups.map(g => g[0]);
+  const rest = D.jugadores.filter(j => !known.includes(j.pos));
+  $('squad').innerHTML = groups.concat(rest.length ? [['__','Plantel']] : []).map(([p, t]) => {
+    const js = D.jugadores.filter(j => p === '__' ? !known.includes(j.pos) : j.pos === p).sort((a,b) => a.numero - b.numero);
+    return js.length ? '<p class="sub" style="grid-column:1/-1;margin:'+(p==='Portero'?'0':'28px')+' 0 0">'+t+' <span style="color:var(--mut);font-weight:500">'+js.length+'</span></p>' + js.map(card).join('') : '';
+  }).join('');
+  $('staff').innerHTML = (D.cuerpoTecnico||[]).map((c, i) => { const ln = /^https:\/\//.test(c.url||'');
+    const in_ = (c.foto ? '<img class="sf" src="'+esc(c.foto)+'" alt="'+esc(c.nombre)+'" loading="lazy">' : '<span class="sf sfi">'+esc(c.nombre.split(' ').map(w=>w[0]).slice(0,2).join(''))+'</span>')
+      + '<span class="stx"><small>'+esc(c.rol)+'</small><b>'+esc(c.nombre)+'</b>'
+      + (c.logo ? '<img class="slg" src="'+esc(c.logo)+'" alt="'+esc(c.enlace||'')+'">' : '') + (ln ? '<span class="go">'+esc(c.enlace||'Ver redes')+' →</span>' : ((c.fotos||[]).length ? '<span class="go">Ver fotos →</span>' : '')) + '</span>';
+    if (!ln && (c.fotos||[]).length) return '<button type="button" class="stc stb" data-st="'+i+'">'+in_.replace('</span>'+'', '</span>')+'</button>';
+    return ln ? '<a class="stc" href="'+esc(c.url)+'" target="_blank" rel="noopener">'+in_+'</a>' : '<div class="stc">'+in_+'</div>'; }).join('');
+}
+
+function openPlayer(id) {
+  const j = P[id]; if (!j) return; const s = stats(id);
+  $('pdNum').textContent = j.numero; $('pdName').textContent = j.nombre;
+  document.querySelector('.dh .pp')?.remove();
+  if (j.foto) { const im = document.createElement('img'); im.className = 'pp'; im.src = j.foto; im.alt = ''; $('pd').querySelector('.dh').prepend(im); }
+  $('pdPos').textContent = [j.pos, '#' + j.numero, j.desde ? 'En Racing desde ' + j.desde : ''].filter(Boolean).join(' · ');
+  $('pdStats').innerHTML = [[s.pj,'Partidos'],[s.g,'Goles'],[s.mvp,'MVP'],[s.pj?(s.g/s.pj).toFixed(1):'0','Goles/PJ']].map(([v,l]) => '<div><strong>'+v+'</strong><span>'+l+'</span></div>').join('');
+  $('pdInj').textContent = j.lesionado ? '✚ Lesionado' : '✓ Habilitado'; $('pdInj').classList.toggle('ok', !j.lesionado);
+  const fs = (j.fotos||[]); $('pdFotosH').hidden = $('pdFotos').hidden = !fs.length; $('pdFotos').innerHTML = fs.map(f => '<img src="'+esc(f)+'" alt="'+esc(j.nombre)+'" loading="lazy">').join('');
+  $('pdBio').textContent = j.historia || 'Pronto contaremos su historia con la camiseta de Racing.';
+  $('pdGoals').innerHTML = s.goles.map(g => esc(fmt(g.fecha))+' vs '+esc(g.rival)+' · '+esc(g.min)+'\'').join('<br>') || 'Aún sin goles esta temporada.';
+  $('pd').showModal();
+}
+
+function renderRest() {
+  renderGal();
+  $('tl').innerHTML = D.historia.map(h => '<div'+(h.logro?' class="hit"':'')+'><b>'+esc(h.anio)+'</b>'+(h.logro?'<span class="lg">🏆 '+esc(h.logro)+'</span>':'')+'<p>'+esc(h.texto)+'</p></div>').join('');
+  $('palm').innerHTML = (D.palmares||[]).map(p => '<div><b>'+esc(p.n)+'</b><span>'+esc(p.t)+'</span><small>'+esc(p.s)+'</small></div>').join('');
+  const [main, ...rest] = D.auspiciantes;
+  const wrap = (a, cls, inner) => /^https:\/\//.test(a.url || '') ? '<a class="'+cls+'" href="'+esc(a.url)+'" target="_blank" rel="noopener" aria-label="'+esc(a.nombre)+' en redes sociales">'+inner+'</a>' : '<figure class="'+cls+'">'+inner+'</figure>';
+  $('sp').innerHTML = (main ? wrap(main, 'main', '<img src="'+esc(main.logo)+'" alt="'+esc(main.nombre)+'"><figcaption><b>'+esc(main.nombre)+'</b>Sponsor principal'+(main.url?'<span class="go">Ver redes →</span>':'')+'</figcaption>') : '')
+    + rest.map(a => wrap(a, '', (a.logo ? '<img src="'+esc(a.logo)+'" alt="'+esc(a.nombre)+'" loading="lazy">' : '<b style="font-size:20px;color:#0A1E3A;text-align:center;line-height:1.2;margin:auto 0">'+esc(a.nombre)+'</b>')+'<figcaption>'+esc(a.nombre)+(a.url?'<span class="go">Ver redes →</span>':'')+'</figcaption>')).join('');
+  if (D.marca) { $('marcaN').textContent = D.marca.nombre; $('marcaD').textContent = D.marca.desc; if (/^https:\/\//.test(D.marca.url)) $('marca').href = D.marca.url; $('marca').setAttribute('aria-label', D.marca.nombre + ' en redes sociales'); } else $('marca').hidden = true;
+  $('temp').textContent = D.temporada + ' · arranca el ' + fmt(D.inicio) + ' de ' + D.inicio.slice(0,4);
+}
+
+let alb = null;
+function renderGal() {
+  const albs = [...new Set(D.galeria.map(g => g.album || 'Fotos'))];
+  if (!alb) alb = albs[0];
+  $('albs').innerHTML = albs.map(a => '<button type="button" data-a="'+esc(a)+'" aria-pressed="'+(a===alb)+'">'+esc(a)+'</button>').join('');
+  $('gal').innerHTML = D.galeria.filter(g => (g.album || 'Fotos') === alb).map(g => '<figure><img src="'+esc(g.src)+'" alt="'+esc(g.titulo)+'" loading="lazy"><figcaption>'+esc(g.titulo)+'</figcaption></figure>').join('');
+  $('gal').scrollLeft = 0;
+}
+let cat = 'Todo', cur = null, size = null, cart = [];
+try { cart = JSON.parse(localStorage.getItem('racingCart') || '[]'); } catch (_) {}
+const saveCart = () => { try { localStorage.setItem('racingCart', JSON.stringify(cart)); } catch (_) {} };
+const price = p => p.precio ? '$' + Number(p.precio).toFixed(2) : 'Precio por confirmar';
+const PR = {};
+
+function renderShop() {
+  for (const p of D.productos) PR[p.id] = p;
+  const cats = ['Todo', ...new Set(D.productos.map(p => p.cat))];
+  $('cats').innerHTML = cats.map(c => '<button type="button" data-c="'+esc(c)+'" aria-pressed="'+(c===cat)+'">'+esc(c)+'</button>').join('');
+  $('prods').innerHTML = D.productos.filter(p => cat === 'Todo' || p.cat === cat).map(p =>
+    '<button type="button" class="pr" data-pr="'+esc(p.id)+'"><span class="im"><img src="'+esc(p.imgs[0])+'" alt="'+esc(p.nombre)+'" loading="lazy"></span><div class="t"><small>'+esc(p.cat)+'</small><h3>'+esc(p.nombre)+'</h3><b>'+esc(price(p))+'</b></div></button>').join('');
+  renderCart();
+}
+
+function openProd(id) {
+  const p = PR[id]; if (!p) return; cur = p; size = p.tallas.length === 1 ? p.tallas[0] : null;
+  $('prImgs').innerHTML = p.imgs.map(s => '<img src="'+esc(s)+'" alt="'+esc(p.nombre)+'">').join('');
+  $('prName').textContent = p.nombre; $('prDesc').textContent = p.desc; $('prPrice').textContent = price(p);
+  $('prSizes').innerHTML = p.tallas.map(t => '<button type="button" data-s="'+esc(t)+'" aria-pressed="'+(t===size)+'">'+esc(t)+'</button>').join('');
+  $('prPers').hidden = !p.pers; $('fName').value = ''; $('fNum').value = ''; $('fQty').value = 1; $('prMsg').textContent = '';
+  $('prd').showModal();
+}
+
+function renderCart() {
+  const n = cart.reduce((a, i) => a + i.qty, 0);
+  $('cartbar').classList.toggle('on', n > 0);
+  $('cartTxt').textContent = n + (n === 1 ? ' producto en tu pedido' : ' productos en tu pedido');
+  $('cartList').innerHTML = cart.map((i, k) => '<li><span><b>'+esc(i.qty)+' × '+esc(i.nombre)+'</b><br><span class="note">Talla '+esc(i.talla)+(i.pn||i.pnum?' · '+esc(i.pn)+' '+esc(i.pnum):'')+'</span></span><button type="button" data-rm="'+k+'">Quitar</button></li>').join('') || '<li class="note">Todavía no agregas productos.</li>';
+  const wa = D.tienda?.whatsapp, ig = D.tienda?.instagram;
+  $('cartActs').innerHTML = (wa ? '<a class="btn" id="waBtn" href="#">Enviar por WhatsApp</a>' : '')
+    + '<button class="btn alt" type="button" id="cpBtn">Copiar pedido</button>'
+    + (ig ? '<a class="btn" style="background:#fff;color:#0A1E3A;border:1px solid var(--line)" href="https://ig.me/m/'+esc(ig)+'">Escribir por Instagram</a>' : '');
+}
+
+const orderText = () => 'Hola Racing Club, quiero hacer un pedido de la tienda:\n' + cart.map(i => '• ' + i.qty + ' × ' + i.nombre + ' — talla ' + i.talla + (i.pn || i.pnum ? ' — ' + (i.pn || '') + ' ' + (i.pnum || '') : '')).join('\n') + ($('fWho').value.trim() ? '\nA nombre de: ' + $('fWho').value.trim() : '');
+
+$('prForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!size) { $('prMsg').textContent = 'Elige una talla.'; return; }
+  const qty = Math.max(1, Math.min(30, parseInt($('fQty').value, 10) || 1));
+  cart.push({id: cur.id, nombre: cur.nombre, talla: size, qty, pn: cur.pers ? $('fName').value.trim() : '', pnum: cur.pers ? $('fNum').value.replace(/\D/g, '') : ''});
+  saveCart(); renderCart(); $('prd').close();
+});
+$('prClose').addEventListener('click', () => $('prd').close());
+$('cartOpen').addEventListener('click', () => { renderCart(); $('cartMsg').textContent = ''; $('cart').showModal(); });
+$('cartClose').addEventListener('click', () => $('cart').close());
+for (const d of ['prd','cart']) $(d).addEventListener('click', e => { if (e.target === $(d)) $(d).close(); });
+
+document.addEventListener('click', e => {
+  const st = e.target.closest('.stb'); if (st) { const c = D.cuerpoTecnico[+st.dataset.st]; $('sdRol').textContent = c.rol; $('sdName').textContent = c.nombre; $('sdFotos').innerHTML = c.fotos.map(f => '<img src="'+esc(f)+'" alt="'+esc(c.nombre)+'" loading="lazy">').join(''); $('sdFotos').scrollLeft = 0; $('sd').showModal(); return; }
+  const c = e.target.closest('.pc'); if (c) openPlayer(c.dataset.id);
+  const ab = e.target.closest('[data-a]'); if (ab) { alb = ab.dataset.a; renderGal(); }
+  const k = e.target.closest('[data-c]'); if (k) { cat = k.dataset.c; renderShop(); }
+  const p = e.target.closest('[data-pr]'); if (p) openProd(p.dataset.pr);
+  const s = e.target.closest('[data-s]'); if (s) { size = s.dataset.s; document.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b === s)); $('prMsg').textContent = ''; }
+  const r = e.target.closest('[data-rm]'); if (r) { cart.splice(+r.dataset.rm, 1); saveCart(); renderCart(); }
+  if (e.target.id === 'cpBtn') { if (!cart.length) return; navigator.clipboard?.writeText(orderText()).then(() => { $('cartMsg').textContent = 'Pedido copiado. Pégalo en un mensaje al club.'; }, () => { $('cartMsg').textContent = 'No se pudo copiar. ' + orderText(); }); }
+  if (e.target.id === 'waBtn') { e.preventDefault(); if (!cart.length) return; const a = document.createElement('a'); a.href = 'https://wa.me/' + D.tienda.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(orderText()); a.target = '_blank'; a.rel = 'noopener'; a.click(); }
+});
+$('pdClose').addEventListener('click', () => $('pd').close());
+$('pd').addEventListener('click', e => { if (e.target === $('pd')) $('pd').close(); });
+const step = d => { const g = $('gal'); g.scrollBy({left: d * ((g.firstElementChild?.offsetWidth || 300) + 16), behavior: 'smooth'}); };
+$('gPrev').addEventListener('click', () => step(-1)); $('gNext').addEventListener('click', () => step(1));
+$('gal').addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+fetch('data.json').then(r => r.json()).then(d => {
+  D = d; for (const j of D.jugadores) P[j.id] = j;
+  renderRest(); renderNext(); renderMatches(); renderNums(); renderSquad(); renderShop();
+(() => { const T = new Date('2027-01-10T00:00:00-05:00').getTime(); const el = $('sClock');
+  const f = () => { let d = Math.max(0, T - Date.now()); const u=[[86400000,'días'],[3600000,'horas'],[60000,'min'],[1000,'seg']];
+    el.innerHTML = d ? u.map(([m,l]) => { const v=Math.floor(d/m); d-=v*m; return '<div><b>'+String(v).padStart(2,'0')+'</b><small>'+l+'</small></div>'; }).join('') : '<div style="padding:12px 18px"><b>¡Ya salió!</b></div>'; };
+  f(); setInterval(f, 1000);
+  const wa = (D.tienda && D.tienda.whatsapp || '').replace(/\D/g,'');
+  if (wa) $('soonWa').href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hola Racing Club, avísenme cuando salga la nueva camiseta 2027.');
+  else $('soonWa').href = 'https://instagram.com/racing_club_ibarra';
+})();
+
+}).catch(() => { $('nRival').textContent = 'por confirmar'; $('matches').innerHTML = '<p>No se pudieron cargar los datos.</p>'; });
+
+/* visor de fotos */
+const LB = { srcs: [], name: '' };
+const lbIdx = () => { const t = $('lbT'); return Math.round(t.scrollLeft / Math.max(1, t.clientWidth)); };
+const lbUpd = () => { $('lbN').textContent = (lbIdx() + 1) + ' / ' + LB.srcs.length; };
+function lbOpen(srcs, i, name) {
+  LB.srcs = srcs; LB.name = name || 'foto';
+  $('lbT').innerHTML = srcs.map(u => '<figure><img src="'+esc(u)+'" alt="'+esc(LB.name)+'"></figure>').join('');
+  $('lbMsg').hidden = true; $('lb').showModal();
+  requestAnimationFrame(() => { $('lbT').scrollLeft = i * $('lbT').clientWidth; lbUpd(); });
+}
+const lbGo = d => { const t = $('lbT'); t.scrollTo({ left: Math.min(LB.srcs.length - 1, Math.max(0, lbIdx() + d)) * t.clientWidth, behavior: 'smooth' }); };
+$('lbT').addEventListener('scroll', lbUpd, { passive: true });
+$('lbC').onclick = () => $('lb').close(); $('lbP').onclick = () => lbGo(-1); $('lbX').onclick = () => lbGo(1);
+$('lb').addEventListener('keydown', e => { if (e.key === 'ArrowRight') lbGo(1); if (e.key === 'ArrowLeft') lbGo(-1); });
+const lbSay = t => { const m = $('lbMsg'); m.textContent = t; m.hidden = false; clearTimeout(lbSay.t); lbSay.t = setTimeout(() => m.hidden = true, 3500); };
+let DLP = null; try { DLP = window.claude && claude.use ? claude.use('downloads') : null; } catch (_) {}
+$('lbD').onclick = async () => {
+  const u = LB.srcs[lbIdx()]; if (!u) return;
+  const fn = (LB.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'') || 'foto') + '-' + (lbIdx()+1) + '.jpg';
+  const dl = DLP ? await DLP.catch(() => null) : null;
+  if (dl) {
+    try { const b = await (await fetch(u)).blob(); await dl.save({ filename: fn, data: b }); return; }
+    catch (e) { if (e && e.code === 'declined') return; }
+  }
+  const a = document.createElement('a'); a.href = u; a.download = fn; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+  lbSay('Si no se descarga, mantén presionada la foto y elige “Guardar imagen”.');
+};
+document.addEventListener('click', e => {
+  const im = e.target.closest('.pfs img'); if (!im) return;
+  const box = im.parentElement, ims = [...box.querySelectorAll('img')];
+  lbOpen(ims.map(x => x.getAttribute('src')), ims.indexOf(im), im.alt);
+});
+}
+</script>
+</body>
+</html>

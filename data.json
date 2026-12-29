@@ -1,0 +1,617 @@
+{
+ "temporada": "Liga Barrial San Miguel de Ibarra 2027",
+ "inicio": "2027-01-10",
+ "jugadores": [
+  {
+   "id": "p12",
+   "nombre": "Pablo Albán",
+   "numero": 12,
+   "pos": "Portero",
+   "historia": "",
+   "foto": "img/c27-p12.jpg",
+   "fotos": [
+    "img/f-palban-1.jpg",
+    "img/f-palban-2.jpg",
+    "img/f-palban-3.jpg",
+    "img/f-palban-4.jpg",
+    "img/f-palban-5.jpg",
+    "img/f-palban-6.jpg",
+    "img/f-palban-7.jpg",
+    "img/f-palban-8.jpg",
+    "img/f-palban-9.jpg",
+    "img/f-palban-10.jpg"
+   ]
+  },
+  {
+   "id": "p2",
+   "nombre": "Anderson Yépez",
+   "numero": 8,
+   "pos": "Defensa",
+   "historia": "",
+   "foto": "img/c27-p2.jpg",
+   "fotos": [
+    "img/f-yepez-1.jpg",
+    "img/f-yepez-2.jpg",
+    "img/f-yepez-3.jpg",
+    "img/f-yepez-4.jpg",
+    "img/f-yepez-5.jpg",
+    "img/f-yepez-6.jpg",
+    "img/f-yepez-7.jpg",
+    "img/f-yepez-8.jpg",
+    "img/f-yepez-9.jpg",
+    "img/f-yepez-10.jpg",
+    "img/f-yepez-11.jpg"
+   ]
+  },
+  {
+   "id": "p6",
+   "nombre": "Israel Buitrón",
+   "numero": 3,
+   "pos": "Defensa",
+   "historia": "",
+   "foto": "img/c27b-p6.jpg",
+   "fotos": [
+    "img/f-buitron-1.jpg",
+    "img/f-buitron-2.jpg",
+    "img/f-buitron-3.jpg",
+    "img/f-buitron-4.jpg",
+    "img/f-buitron-5.jpg",
+    "img/f-buitron-6.jpg",
+    "img/f-buitron-7.jpg",
+    "img/f-buitron-8.jpg",
+    "img/f-buitron-9.jpg",
+    "img/f-buitron-10.jpg",
+    "img/f-buitron-11.jpg",
+    "img/f-buitron-12.jpg",
+    "img/f-buitron-13.jpg",
+    "img/f-buitron-14.jpg",
+    "img/f-buitron-15.jpg",
+    "img/f-buitron-16.jpg",
+    "img/f-buitron-17.jpg",
+    "img/f-buitron-18.jpg",
+    "img/f-buitron-19.jpg",
+    "img/f-buitron-20.jpg"
+   ]
+  },
+  {
+   "id": "p9",
+   "nombre": "José Velasco",
+   "numero": 6,
+   "pos": "Defensa",
+   "historia": "",
+   "foto": "img/c27-p9.jpg",
+   "fotos": [
+    "img/f-velasco-1.jpg",
+    "img/f-velasco-2.jpg",
+    "img/f-velasco-3.jpg"
+   ]
+  },
+  {
+   "id": "p13",
+   "nombre": "Paúl Dávila",
+   "numero": 18,
+   "pos": "Defensa",
+   "historia": "",
+   "foto": "img/c27-p13.jpg",
+   "fotos": [
+    "img/f-davila-1.jpg",
+    "img/f-davila-2.jpg",
+    "img/f-davila-3.jpg",
+    "img/f-davila-4.jpg",
+    "img/f-davila-5.jpg",
+    "img/f-davila-6.jpg",
+    "img/f-davila-7.jpg",
+    "img/f-davila-8.jpg"
+   ]
+  },
+  {
+   "id": "p20",
+   "nombre": "Juanse Placencia",
+   "numero": 16,
+   "pos": "Defensa",
+   "historia": "",
+   "foto": "img/c27b-p20.jpg",
+   "fotos": [
+    "img/f-placencia-1.jpg",
+    "img/f-placencia-2.jpg",
+    "img/f-placencia-3.jpg",
+    "img/f-placencia-4.jpg",
+    "img/f-placencia-5.jpg",
+    "img/f-placencia-6.jpg",
+    "img/f-placencia-7.jpg",
+    "img/f-placencia-8.jpg",
+    "img/f-placencia-9.jpg",
+    "img/f-placencia-10.jpg"
+   ]
+  },
+  {
+   "id": "n7",
+   "nombre": "Johan Torres",
+   "numero": 19,
+   "pos": "Defensa",
+   "historia": ""
+  },
+  {
+   "id": "n8",
+   "nombre": "Paúl Simbaña",
+   "numero": 14,
+   "pos": "Defensa",
+   "historia": "",
+   "fotos": [
+    "img/f-simbana-1.jpg",
+    "img/f-simbana-2.jpg",
+    "img/f-simbana-3.jpg",
+    "img/f-simbana-4.jpg",
+    "img/f-simbana-5.jpg",
+    "img/f-simbana-6.jpg",
+    "img/f-simbana-7.jpg",
+    "img/f-simbana-8.jpg",
+    "img/f-simbana-9.jpg"
+   ],
+   "foto": "img/c27-n8.jpg"
+  },
+  {
+   "id": "p1",
+   "nombre": "Alex Vega",
+   "numero": 7,
+   "pos": "Delantero",
+   "historia": "",
+   "foto": "img/c27-p1.jpg",
+   "fotos": [
+    "img/f-vega-1.jpg",
+    "img/f-vega-2.jpg",
+    "img/f-vega-3.jpg",
+    "img/f-vega-4.jpg",
+    "img/f-vega-5.jpg",
+    "img/f-vega-6.jpg",
+    "img/f-vega-7.jpg",
+    "img/f-vega-8.jpg",
+    "img/f-vega-9.jpg",
+    "img/f-vega-10.jpg",
+    "img/f-vega-11.jpg",
+    "img/f-vega-12.jpg",
+    "img/f-vega-13.jpg"
+   ]
+  },
+  {
+   "id": "p8",
+   "nombre": "Iván Picón",
+   "numero": 5,
+   "pos": "Delantero",
+   "historia": "",
+   "foto": "img/c27-p8.jpg",
+   "fotos": [
+    "img/f-picon-1.jpg",
+    "img/f-picon-2.jpg",
+    "img/f-picon-3.jpg",
+    "img/f-picon-4.jpg",
+    "img/f-picon-5.jpg",
+    "img/f-picon-6.jpg",
+    "img/f-picon-7.jpg",
+    "img/f-picon-8.jpg"
+   ]
+  },
+  {
+   "id": "p18",
+   "nombre": "Elkin Proaño",
+   "numero": 9,
+   "pos": "Delantero",
+   "historia": ""
+  },
+  {
+   "id": "p19",
+   "nombre": "Paúl Zuleta",
+   "numero": 23,
+   "pos": "Delantero",
+   "historia": ""
+  },
+  {
+   "id": "p15",
+   "nombre": "Carlos Terán",
+   "numero": 30,
+   "pos": "Mediocampista",
+   "historia": ""
+  },
+  {
+   "id": "p3",
+   "nombre": "Toño Muñoz",
+   "numero": 77,
+   "pos": "Mediocampista",
+   "historia": "",
+   "foto": "img/c27-p3.jpg",
+   "fotos": [
+    "img/f-munoz-1.jpg",
+    "img/f-munoz-2.jpg",
+    "img/f-munoz-3.jpg",
+    "img/f-munoz-4.jpg",
+    "img/f-munoz-5.jpg",
+    "img/f-munoz-6.jpg",
+    "img/f-munoz-7.jpg",
+    "img/f-munoz-8.jpg",
+    "img/f-munoz-9.jpg",
+    "img/f-munoz-10.jpg",
+    "img/f-munoz-11.jpg",
+    "img/f-munoz-12.jpg",
+    "img/f-munoz-13.jpg"
+   ]
+  },
+  {
+   "id": "p4",
+   "nombre": "Bryan García",
+   "numero": 33,
+   "pos": "Mediocampista",
+   "historia": "",
+   "foto": "img/c27-p4.jpg",
+   "fotos": [
+    "img/f-garcia-1.jpg",
+    "img/f-garcia-2.jpg",
+    "img/f-garcia-3.jpg",
+    "img/f-garcia-4.jpg",
+    "img/f-garcia-5.jpg",
+    "img/f-garcia-6.jpg",
+    "img/f-garcia-7.jpg",
+    "img/f-garcia-8.jpg"
+   ]
+  },
+  {
+   "id": "p5",
+   "nombre": "Esteban Rivera",
+   "numero": 10,
+   "pos": "Mediocampista",
+   "historia": "",
+   "foto": "img/c27-p5.jpg",
+   "fotos": [
+    "img/f-rivera-1.jpg"
+   ]
+  },
+  {
+   "id": "p7",
+   "nombre": "Israel Padilla",
+   "numero": 27,
+   "pos": "Mediocampista",
+   "historia": "",
+   "foto": "img/c27-p7.jpg"
+  },
+  {
+   "id": "p10",
+   "nombre": "Juanpe Cadena",
+   "numero": 21,
+   "pos": "Mediocampista",
+   "historia": ""
+  },
+  {
+   "id": "p11",
+   "nombre": "Martín Isama",
+   "numero": 15,
+   "pos": "Mediocampista",
+   "historia": "",
+   "foto": "img/c27-p11.jpg"
+  },
+  {
+   "id": "p14",
+   "nombre": "Pablo Vergara",
+   "numero": 70,
+   "pos": "Mediocampista",
+   "historia": ""
+  },
+  {
+   "id": "p16",
+   "nombre": "Jorge Méndez",
+   "numero": 80,
+   "pos": "Mediocampista",
+   "historia": ""
+  },
+  {
+   "id": "p17",
+   "nombre": "Mateo Méndez",
+   "numero": 11,
+   "pos": "Mediocampista",
+   "historia": ""
+  },
+  {
+   "id": "fcampos",
+   "nombre": "Fernando Campos",
+   "numero": 17,
+   "pos": "Delantero",
+   "historia": "",
+   "lesionado": true,
+   "foto": "img/c27-fcampos.jpg",
+   "fotos": [
+    "img/f-fcampos-1.jpg",
+    "img/f-fcampos-2.jpg",
+    "img/f-fcampos-3.jpg",
+    "img/f-fcampos-4.jpg",
+    "img/f-fcampos-5.jpg",
+    "img/f-fcampos-6.jpg",
+    "img/f-fcampos-7.jpg",
+    "img/f-fcampos-8.jpg",
+    "img/f-fcampos-9.jpg"
+   ]
+  },
+  {
+   "id": "calban",
+   "nombre": "Christopher Albán",
+   "numero": 22,
+   "pos": "Defensa",
+   "historia": "",
+   "lesionado": true,
+   "foto": "img/c27-calban.jpg",
+   "fotos": [
+    "img/f-calban-1.jpg",
+    "img/f-calban-2.jpg",
+    "img/f-calban-3.jpg",
+    "img/f-calban-4.jpg",
+    "img/f-calban-5.jpg",
+    "img/f-calban-6.jpg",
+    "img/f-calban-7.jpg",
+    "img/f-calban-8.jpg"
+   ]
+  }
+ ],
+ "cuerpoTecnico": [
+  {
+   "rol": "Director técnico",
+   "nombre": "Galo Alarcón",
+   "foto": "img/ct-alarcon.jpg",
+   "fotos": [
+    "img/f-alarcon-1.jpg",
+    "img/f-alarcon-2.jpg",
+    "img/f-alarcon-3.jpg",
+    "img/f-alarcon-4.jpg",
+    "img/f-alarcon-5.jpg",
+    "img/f-alarcon-6.jpg",
+    "img/f-alarcon-7.jpg",
+    "img/f-alarcon-8.jpg",
+    "img/f-alarcon-9.jpg",
+    "img/f-alarcon-10.jpg",
+    "img/f-alarcon-11.jpg",
+    "img/f-alarcon-12.jpg",
+    "img/f-alarcon-13.jpg",
+    "img/f-alarcon-14.jpg",
+    "img/f-alarcon-15.jpg",
+    "img/f-alarcon-16.jpg",
+    "img/f-alarcon-17.jpg",
+    "img/f-alarcon-18.jpg",
+    "img/f-alarcon-19.jpg"
+   ]
+  },
+  {
+   "rol": "Asistente técnico",
+   "nombre": "Andrés Ormaza",
+   "foto": "img/ct-ormaza.jpg"
+  },
+  {
+   "rol": "Fisioterapeuta",
+   "nombre": "Brenda Hidalgo",
+   "url": "https://www.instagram.com/posturalli_ec/",
+   "enlace": "Posturalli Fisioterapia",
+   "foto": "img/ct-hidalgo.jpg",
+   "logo": "img/aus-posturalli.png"
+  }
+ ],
+ "partidos": [
+  {
+   "id": "f1",
+   "fecha": "2027-01-10",
+   "hora": "",
+   "rival": "Rival por confirmar",
+   "cancha": "Por confirmar",
+   "local": true,
+   "estado": "programado",
+   "fase": "Fecha 1"
+  }
+ ],
+ "historia": [
+  {
+   "anio": "2019",
+   "texto": "Nace Racing Club en Ibarra, en celeste y blanco."
+  },
+  {
+   "anio": "2019 – 2020",
+   "texto": "Primer lugar de la Serie C y ascenso a la Serie B.",
+   "logro": "Campeón Serie C"
+  },
+  {
+   "anio": "2020 – 2021",
+   "texto": "Primer lugar de la Serie B y ascenso a la Serie A.",
+   "logro": "Campeón Serie B"
+  },
+  {
+   "anio": "2021 – 2022",
+   "texto": "Primer año en la Serie A: tercer lugar."
+  },
+  {
+   "anio": "2022 – 2023",
+   "texto": "Clasificados a la Interligas Provincial."
+  },
+  {
+   "anio": "2023",
+   "texto": "Campeones de la Interligas Provincial en el Estadio Olímpico Ciudad de Ibarra. Representamos a Imbabura en el Campeonato Nacional en Tena.",
+   "logro": "Campeón Interligas"
+  },
+  {
+   "anio": "2024",
+   "texto": "Segundo lugar en la Liga San Miguel de Ibarra y clasificados a la Interligas Provincial.",
+   "logro": "Subcampeón"
+  },
+  {
+   "anio": "2025",
+   "texto": "Llegamos a la liguilla final de la Liga San Miguel de Ibarra."
+  },
+  {
+   "anio": "2026",
+   "texto": "Segundos en la Liga San Miguel de Ibarra y clasificados a la Interligas Provincial.",
+   "logro": "Subcampeón"
+  },
+  {
+   "anio": "2027",
+   "texto": "Nueva piel y debut en la Liga Barrial San Miguel de Ibarra el 10 de enero."
+  }
+ ],
+ "galeria": [
+  {
+   "src": "img/estadio.jpg",
+   "titulo": "Nuestra cancha",
+   "album": "2027 · Nueva piel"
+  },
+  {
+   "src": "img/g-2026-matchday.jpg",
+   "titulo": "Matchday 16vos de final · Interligas Provincial",
+   "album": "2026"
+  },
+  {
+   "src": "img/g-2026-sesion.jpg",
+   "titulo": "Sesión de fotos del plantel",
+   "album": "2026"
+  },
+  {
+   "src": "img/g-fanzone-1.jpg",
+   "titulo": "El capitán encara · Foto: Fan Zone",
+   "album": "2026"
+  },
+  {
+   "src": "img/g-2023-1.jpg",
+   "titulo": "En la cancha, rumbo al título",
+   "album": "Campeones 2023"
+  },
+  {
+   "src": "img/g-2023-2.jpg",
+   "titulo": "Duelo en el área",
+   "album": "Campeones 2023"
+  },
+  {
+   "src": "img/g-2023-3.jpg",
+   "titulo": "Conducción con pelota dominada",
+   "album": "Campeones 2023"
+  },
+  {
+   "src": "img/g-2023-4.jpg",
+   "titulo": "Remate de media distancia",
+   "album": "Campeones 2023"
+  },
+  {
+   "src": "img/g-2023-5.jpg",
+   "titulo": "Pelea en el medio campo",
+   "album": "Campeones 2023"
+  },
+  {
+   "src": "img/g-2023-6.jpg",
+   "titulo": "Medallas en el Estadio Olímpico Ciudad de Ibarra",
+   "album": "Campeones 2023"
+  },
+  {
+   "src": "img/g-2023-7.jpg",
+   "titulo": "La foto del equipo campeón",
+   "album": "Campeones 2023"
+  },
+  {
+   "src": "img/g-2023-8.jpg",
+   "titulo": "Celebración en el Olímpico",
+   "album": "Campeones 2023"
+  },
+  {
+   "src": "img/g-2023-9.jpg",
+   "titulo": "Con el trofeo al atardecer",
+   "album": "Campeones 2023"
+  },
+  {
+   "src": "img/g-2023-10.jpg",
+   "titulo": "El trofeo en lo alto",
+   "album": "Campeones 2023"
+  },
+  {
+   "src": "img/g-2023-11.jpg",
+   "titulo": "Al campeón",
+   "album": "Campeones 2023"
+  },
+  {
+   "src": "img/g-molar-1.jpg",
+   "titulo": "Noche con Molar Clínica Dental",
+   "album": "Comunidad"
+  },
+  {
+   "src": "img/g-molar-2.jpg",
+   "titulo": "Noche con Molar Clínica Dental",
+   "album": "Comunidad"
+  },
+  {
+   "src": "img/g-molar-3.jpg",
+   "titulo": "El grupo reunido fuera de la cancha",
+   "album": "Comunidad"
+  }
+ ],
+ "auspiciantes": [
+  {
+   "nombre": "Piratas Baloncesto",
+   "logo": "img/aus-piratas.png",
+   "url": "https://www.instagram.com/piratasdeloslagos/"
+  },
+  {
+   "nombre": "Posturalli Fisioterapia",
+   "logo": "img/aus-posturalli.png",
+   "url": "https://www.instagram.com/posturalli_ec/"
+  },
+  {
+   "nombre": "Cusumbos Wing's",
+   "logo": "img/aus-cusumbos.png",
+   "url": "https://www.instagram.com/cusumbos_wings_ec/"
+  },
+  {
+   "nombre": "La Herradura Restaurant",
+   "logo": "img/aus-herradura.png",
+   "url": "https://www.instagram.com/laherraduraibarra/"
+  },
+  {
+   "nombre": "Equilibrio Arquitectura",
+   "logo": "img/aus-equilibrio.png",
+   "url": "https://www.instagram.com/equilibrio.arquitectura.ec/"
+  },
+  {
+   "nombre": "MacroRX Radiología Bucal",
+   "logo": "img/aus-macrorx.png",
+   "url": "https://www.instagram.com/macrorx.ec/"
+  },
+  {
+   "nombre": "Molar Clínica Dental",
+   "logo": "img/aus-molar.png",
+   "url": "https://www.instagram.com/molar.ecu/"
+  },
+  {
+   "nombre": "Unidad Educativa Eduard Spranger",
+   "logo": "img/aus-spranger.png",
+   "url": "https://www.instagram.com/eduardspranger.ec/"
+  }
+ ],
+ "tienda": {
+  "whatsapp": "593980481160",
+  "instagram": "racing_club_ibarra"
+ },
+ "productos": [],
+ "marca": {
+  "nombre": "Alesport",
+  "url": "https://www.instagram.com/alesportec/",
+  "desc": "Marca oficial de la indumentaria de Racing Club"
+ },
+ "palmares": [
+  {
+   "n": "3",
+   "t": "Títulos",
+   "s": "Serie C, Serie B e Interligas Provincial"
+  },
+  {
+   "n": "2",
+   "t": "Subcampeonatos",
+   "s": "Liga San Miguel de Ibarra"
+  },
+  {
+   "n": "1",
+   "t": "Nacional",
+   "s": "Representando a Imbabura en Tena"
+  },
+  {
+   "n": "+",
+   "t": "Fútbol 7",
+   "s": "Múltiples campeonatos ganados"
+  }
+ ]
+}
