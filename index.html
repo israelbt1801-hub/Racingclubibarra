@@ -632,8 +632,13 @@ fetch('data.json').then(r => r.json()).then(d => {
 
   (() => { const v = $('heroVid'); if (!v) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.remove(); return; }
-    v.src = matchMedia('(max-width: 760px)').matches ? 'vid/hero-m.mp4' : 'vid/hero-d.mp4';
-    v.play().catch(() => {}); })();
+    const m = matchMedia('(max-width: 760px)').matches ? 'm' : 'd';
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    v.poster = 'img/hero-' + m + '-poster.jpg'; v.src = 'vid/hero2-' + m + '.mp4';
+    const go = () => v.play().catch(() => {});
+    v.addEventListener('loadeddata', go, { once: true }); go();
+    ['touchstart', 'click', 'scroll'].forEach(ev => addEventListener(ev, go, { once: true, passive: true }));
+  })();
 
   $('tsnd').onclick = () => { const v = $('tvid'); v.muted = !v.muted; if (!v.muted) v.play(); $('tsnd').textContent = v.muted ? '🔇 Activar sonido' : '🔊 Silenciar'; $('tsnd').setAttribute('aria-pressed', String(!v.muted)); };
 
