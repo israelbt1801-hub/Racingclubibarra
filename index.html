@@ -37,6 +37,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .nav a{flex:none;text-decoration:none;padding:10px 14px;font-weight:600;font-size:15px;color:#cfe0f3;border-radius:8px}
 .nav a:hover{background:#ffffff14;color:#fff}
+.nav a{transition:background .25s,color .25s;box-shadow:inset 0 -3px 0 transparent}.nav a.act{background:var(--cel);color:#fff;font-weight:800;box-shadow:inset 0 -3px 0 #fff;text-shadow:0 1px 2px #0A1E3A80}
 @media(max-width:760px){.top .wrap{padding-block:8px}.nav{width:100%}}
 </style>
 <header class="top">
@@ -51,8 +52,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <style>
 .hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;background:var(--navy) url(img/liga-hinchada.jpg) center 40%/cover;padding:0}
 
-@media(max-width:760px){#inicio .wrap{padding-top:210px}.hero-bg{height:auto;bottom:auto;aspect-ratio:9/16;object-position:center top}.hero{background:#000}}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#000}
+.hero-car{position:absolute;inset:0;z-index:0;overflow:hidden;background:var(--navy)}.hero-car img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.4s ease,transform 7s linear}.hero-car img.on{opacity:1;transform:scale(1)}.hero-dots{position:absolute;z-index:3;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}.hero-dots button{width:9px;height:9px;padding:0;border:0;border-radius:9px;background:#ffffff66;cursor:pointer;transition:width .3s,background .3s}.hero-dots button.on{width:26px;background:var(--cel)}@media(prefers-reduced-motion:reduce){.hero-car img{transition:opacity .6s}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0A1E3A30 0%,#0A1E3A90 45%,#06121F 100%)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-block:64px 48px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
 .kick{display:inline-block;background:var(--cel);color:var(--navy);font-weight:800;font-size:14px;padding:6px 12px;border-radius:6px;margin-bottom:18px}
@@ -68,7 +68,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
 </style>
 <section class="hero" id="inicio">
-<video class="hero-bg" id="heroVid" muted loop playsinline autoplay aria-hidden="true"></video>
+<div class="hero-car" id="heroCar" aria-hidden="true"><img src="img/liga-hinchada.jpg" alt="" style="object-position:center 40%" class=on><img src="img/plantel-foto.jpg" alt="" style="object-position:center 30%" loading=lazy><img src="img/g-fanzone-1.jpg" alt="" style="object-position:center 35%" loading=lazy><img src="img/g-2023-9.jpg" alt="" style="object-position:center 30%" loading=lazy><img src="img/g-2023-11.jpg" alt="" style="object-position:center 30%" loading=lazy><img src="img/estadio.jpg" alt="" style="object-position:center 50%" loading=lazy></div><div class="hero-dots" id="heroDots"></div>
 <div class="wrap">
 <div>
 <span class="kick">Temporada 2027</span>
@@ -630,14 +630,24 @@ fetch('data.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).th
 
 }).catch(() => { $('nRival').textContent = 'por confirmar'; $('matches').innerHTML = '<p>No se pudieron cargar los datos.</p>'; });
 
-  (() => { const v = $('heroVid'); if (!v) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.remove(); return; }
-    const m = matchMedia('(max-width: 760px)').matches ? 'm' : 'd';
-    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
-    v.poster = 'img/hero-' + m + '-poster.jpg'; v.src = 'vid/hero2-' + m + '.mp4';
-    const go = () => v.play().catch(() => {});
-    v.addEventListener('loadeddata', go, { once: true }); go();
-    ['touchstart', 'click', 'scroll'].forEach(ev => addEventListener(ev, go, { once: true, passive: true }));
+  (() => { const c = $('heroCar'), dots = $('heroDots'); if (!c) return;
+    const im = [...c.querySelectorAll('img')]; let i = 0, t;
+    im.forEach((_, k) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Foto ' + (k + 1)); b.onclick = () => { show(k); run(); }; dots.appendChild(b); });
+    const bs = [...dots.children];
+    function show(k) { im[i].classList.remove('on'); bs[i].classList.remove('on'); i = (k + im.length) % im.length; im[i].classList.add('on'); bs[i].classList.add('on'); }
+    function run() { clearInterval(t); t = setInterval(() => show(i + 1), 5000); }
+    bs[0].classList.add('on'); run();
+    let x0 = null; c.parentElement.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    c.parentElement.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) { show(i + (dx < 0 ? 1 : -1)); run(); } x0 = null; }, { passive: true });
+  })();
+  (() => { const links = [...document.querySelectorAll('.nav a')], nav = document.querySelector('.nav');
+    const pairs = links.map(a => [a, document.querySelector(a.getAttribute('href'))]).filter(p => p[1]); let cur = null;
+    function mark() { const y = innerHeight * 0.35; let a = null;
+      let best = -1e9; pairs.forEach(([l, s]) => { const t = s.getBoundingClientRect().top; if (s.offsetParent !== null && t <= y && t > best) { best = t; a = l; } });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) a = pairs.reduce((m, p) => p[1].offsetTop > m[1].offsetTop ? p : m)[0];
+      if (a === cur) return; links.forEach(l => l.classList.toggle('act', l === a)); cur = a;
+      if (a) nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); }
+    addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); setTimeout(mark, 600);
   })();
 
   $('tsnd').onclick = () => { const v = $('tvid'); v.muted = !v.muted; if (!v.muted) v.play(); $('tsnd').textContent = v.muted ? '🔇 Activar sonido' : '🔊 Silenciar'; $('tsnd').setAttribute('aria-pressed', String(!v.muted)); };
