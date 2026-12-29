@@ -616,7 +616,7 @@ const step = d => { const g = $('gal'); g.scrollBy({left: d * ((g.firstElementCh
 $('gPrev').addEventListener('click', () => step(-1)); $('gNext').addEventListener('click', () => step(1));
 $('gal').addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 
-fetch('data.json').then(r => r.json()).then(d => {
+fetch('data.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(d => {
   D = d; for (const j of D.jugadores) P[j.id] = j;
   renderRest(); renderNext(); renderMatches(); renderNums(); renderSquad(); renderShop();
 (() => { const T = new Date('2027-01-10T00:00:00-05:00').getTime(); const el = $('sClock');
