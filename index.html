@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Racing Club Ibarra</title>
-<meta name="claude:search" content="Sitio web oficial de un club de fútbol barrial en celeste y blanco, al estilo de la web de un club profesional: portada a pantalla completa con cuenta regresiva al debut, tira de partidos, noticias, tienda de camisetas y ropa del club con pedido por mensaje, números de la temporada, plantel con fichas por jugador, cuerpo técnico, galería de fotos por temporada, historia, un homenaje a un dirigente e hincha del club y logos de auspiciantes.">
+<meta name="claude:search" content="Sitio web oficial de un club de fútbol barrial en celeste y blanco, al estilo de la web de un club profesional: portada a pantalla completa con cuenta regresiva a la inauguración, tira de partidos, noticias, tienda de camisetas y ropa del club con pedido por mensaje, números de la temporada, plantel con fichas por jugador, cuerpo técnico, galería de fotos por temporada, historia, un homenaje a un dirigente e hincha del club y logos de auspiciantes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -64,12 +64,12 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <div>
 <span class="kick">Temporada 2027</span>
 <h1>Vuelve el más grande</h1>
-<p>Nueva piel, mismo barrio. Racing Club debuta en la Liga Barrial San Miguel de Ibarra el 10 de enero.</p>
+<p>Nueva piel, mismo barrio. La Liga Barrial San Miguel de Ibarra se inaugura el 10 de enero.</p>
 <div class="cta"><a class="btn" href="#partidos">Ver calendario</a><a class="btn ghost" href="#plantel">Conoce al plantel</a></div>
 </div>
 <div class="count" aria-live="polite">
 <div style="display:flex;align-items:center;gap:12px"><img src="img/liga-san-miguel.jpg" alt="Liga San Miguel de Ibarra" style="width:52px;height:52px;object-fit:contain;background:#fff;border-radius:10px;padding:4px"><small id="cLabel">Próximo partido</small></div>
-<div class="vs">Racing Club vs <span id="nRival">…</span></div>
+<div class="vs" id="nVs">Racing Club vs <span id="nRival">…</span></div>
 <div class="meta" id="nMeta"></div>
 <div class="clock" id="clock"></div>
 </div>
@@ -105,7 +105,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <div class="head"><div><h2>Lo último</h2></div></div>
 <div class="news">
 <a class="nc w" href="#tienda"><img src="img/teaser-1001.jpg" alt="10.01: fecha de lanzamiento"><div><small>Tienda</small><h3>10.01 · Algo grande se viene</h3></div></a>
-<a class="nc" href="#partidos"><img src="img/liga-hinchada.jpg" alt="Hinchada celeste y blanca"><div><small>Liga Barrial San Miguel de Ibarra</small><h3>Arranca la temporada el 10 de enero</h3></div></a>
+<a class="nc" href="#partidos"><img src="img/liga-hinchada.jpg" alt="Hinchada celeste y blanca"><div><small>Liga Barrial San Miguel de Ibarra</small><h3>La Liga San Miguel se inaugura el 10 de enero</h3></div></a>
 <a class="nc" href="#plantel"><img src="img/plantel-foto.jpg" alt="Foto grupal del plantel de Racing Club" style="object-position:center 30%"><div><small>Plantel</small><h3>Los 24 que defienden la camiseta este año</h3></div></a>
 </div>
 </div>
@@ -425,11 +425,18 @@ const sorted = () => [...D.partidos].sort((a,b) => a.fecha.localeCompare(b.fecha
 
 function renderNext() {
   const n = sorted().filter(m => m.estado === 'programado')[0];
-  if (!n) { $('nRival').textContent = 'por confirmar'; return; }
+  let t;
+  if (!n) {
+    $('cLabel').textContent = 'Inauguración · Liga San Miguel de Ibarra';
+    $('nVs').textContent = 'Inauguración del campeonato';
+    $('nMeta').textContent = 'Domingo 10 de enero de 2027 · Nuestro debut: fecha por confirmar';
+    t = parse(D.inicio, '');
+  } else {
   $('cLabel').textContent = (n.fase || 'Próximo partido') + ' · ' + D.temporada;
   $('nRival').textContent = n.rival;
   $('nMeta').textContent = fmt(n.fecha) + ' · ' + (n.hora || 'Hora por confirmar') + ' · ' + n.cancha;
-  const t = parse(n.fecha, n.hora);
+  t = parse(n.fecha, n.hora);
+  }
   const tick = () => {
     const s = Math.max(0, Math.floor((t - new Date())/1000));
     $('clock').innerHTML = [[Math.floor(s/86400),'días'],[Math.floor(s%86400/3600),'horas'],[Math.floor(s%3600/60),'min'],[s%60,'seg']].map(([a,b]) => '<div><strong>'+a+'</strong><span>'+b+'</span></div>').join('');
@@ -444,6 +451,7 @@ function card(m) {
 
 function renderMatches() {
   const list = sorted();
+  if (!list.length) { const msg = '<p class="empty">El calendario se publica después de la inauguración del 10 de enero. Nuestro debut: fecha por confirmar.</p>'; $('fx').innerHTML = msg; $('matches').innerHTML = msg; return; }
   $('fx').innerHTML = list.map(card).join('');
   $('matches').innerHTML = list.map(m => {
     const pl = m.estado === 'jugado', r = pl ? res(m) : 'P';
@@ -467,7 +475,7 @@ function renderNums() {
     const max = rows[0]?.v || 1;
     $(el).innerHTML = rows.map(x => '<div class="row"><span>'+esc(x.j.nombre)+'</span><div class="bar"><i style="width:'+(x.v/max*100)+'%"></i></div><b>'+x.v+'</b></div>').join('') || '<p class="empty">'+txt+'</p>';
   };
-  board('g','scorers','El primer gol de la temporada llega el 10 de enero.');
+  board('g','scorers','El primer gol de la temporada está por llegar.');
   board('mvp','mvps','La hinchada vota al jugador del partido en las historias de Instagram.');
   $('form').innerHTML = pl.slice(-5).map(m => { const r = res(m); return '<b class="'+r+'" title="'+esc(m.rival)+' '+m.gf+'-'+m.gc+'">'+RL[r]+'</b>'; }).join('') || '<p class="empty">Los últimos 5 resultados aparecerán aquí.</p>';
 }

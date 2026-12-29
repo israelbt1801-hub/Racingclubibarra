@@ -389,18 +389,7 @@
    "logo": "img/aus-posturalli.png"
   }
  ],
- "partidos": [
-  {
-   "id": "f1",
-   "fecha": "2027-01-10",
-   "hora": "",
-   "rival": "Rival por confirmar",
-   "cancha": "Por confirmar",
-   "local": true,
-   "estado": "programado",
-   "fase": "Fecha 1"
-  }
- ],
+ "partidos": [],
  "historia": [
   {
    "anio": "2019",
@@ -445,7 +434,7 @@
   },
   {
    "anio": "2027",
-   "texto": "Nueva piel y debut en la Liga Barrial San Miguel de Ibarra el 10 de enero."
+   "texto": "Nueva piel. La Liga Barrial San Miguel de Ibarra se inaugura el 10 de enero."
   }
  ],
  "galeria": [
