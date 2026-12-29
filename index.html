@@ -50,8 +50,11 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 
 <style>
 .hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;background:var(--navy) url(img/liga-hinchada.jpg) center 40%/cover;padding:0}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0A1E3A30 0%,#0A1E3A90 45%,#06121F 100%)}
-.hero .wrap{position:relative;width:100%;padding-block:64px 48px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+
+@media(max-width:760px){#inicio .wrap{padding-top:210px}.hero-bg{height:auto;bottom:auto;aspect-ratio:9/16;object-position:center top}.hero{background:#000}}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#000}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0A1E3A30 0%,#0A1E3A90 45%,#06121F 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:64px 48px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
 .kick{display:inline-block;background:var(--cel);color:var(--navy);font-weight:800;font-size:14px;padding:6px 12px;border-radius:6px;margin-bottom:18px}
 .hero h1{font-size:clamp(52px,10vw,124px);font-weight:900;letter-spacing:-3px;line-height:.92;text-transform:uppercase}
 .hero p{font-size:20px;color:#d6e6f7;max-width:36ch;margin:18px 0 26px}
@@ -65,6 +68,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
 </style>
 <section class="hero" id="inicio">
+<video class="hero-bg" id="heroVid" muted loop playsinline autoplay aria-hidden="true"></video>
 <div class="wrap">
 <div>
 <span class="kick">Temporada 2027</span>
@@ -625,6 +629,11 @@ fetch('data.json').then(r => r.json()).then(d => {
 })();
 
 }).catch(() => { $('nRival').textContent = 'por confirmar'; $('matches').innerHTML = '<p>No se pudieron cargar los datos.</p>'; });
+
+  (() => { const v = $('heroVid'); if (!v) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.remove(); return; }
+    v.src = matchMedia('(max-width: 760px)').matches ? 'vid/hero-m.mp4' : 'vid/hero-d.mp4';
+    v.play().catch(() => {}); })();
 
   $('tsnd').onclick = () => { const v = $('tvid'); v.muted = !v.muted; if (!v.muted) v.play(); $('tsnd').textContent = v.muted ? '🔇 Activar sonido' : '🔊 Silenciar'; $('tsnd').setAttribute('aria-pressed', String(!v.muted)); };
 
