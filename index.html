@@ -268,6 +268,15 @@ dialog::backdrop{background:#06121Fcc}
 .note{font-size:14px;color:var(--mut)}
 </style>
 <style>
+.teaser{background:#000;position:relative}
+.teaser video{display:block;width:100%;max-height:86vh;aspect-ratio:16/9;object-fit:cover;background:#000}
+.tsnd{position:absolute;right:16px;bottom:16px;border:0;border-radius:999px;background:#ffffff26;color:#fff;font:inherit;font-weight:700;min-height:44px;padding:0 16px;backdrop-filter:blur(6px);cursor:pointer}
+</style>
+<section class="teaser" id="video" aria-label="Video: algo grande se viene, 10.01">
+<video id="tvid" src="vid/cierre-1001.mp4" poster="img/cierre-1001-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+<button class="tsnd" type="button" id="tsnd" aria-pressed="false">🔇 Activar sonido</button>
+</section>
+<style>
 .soon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 .soonimg{background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line)}.soonimg img{display:block;width:100%}
 .soon h2{margin:8px 0 12px}.soon p{font-size:18px;color:var(--mut);max-width:44ch}
@@ -616,6 +625,8 @@ fetch('data.json').then(r => r.json()).then(d => {
 })();
 
 }).catch(() => { $('nRival').textContent = 'por confirmar'; $('matches').innerHTML = '<p>No se pudieron cargar los datos.</p>'; });
+
+  $('tsnd').onclick = () => { const v = $('tvid'); v.muted = !v.muted; if (!v.muted) v.play(); $('tsnd').textContent = v.muted ? '🔇 Activar sonido' : '🔊 Silenciar'; $('tsnd').setAttribute('aria-pressed', String(!v.muted)); };
 
 /* visor de fotos */
 const LB = { srcs: [], name: '' };
