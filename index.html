@@ -105,7 +105,20 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .lon span{background:#ffffff0d;border-radius:10px;padding:7px 10px;font-size:14px}.lon b{color:var(--cel);margin-right:6px}
 .lst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .lst div{background:#ffffff0d;border-radius:12px;padding:10px 12px}.lst strong{display:block;font-size:26px;font-weight:900}.lst span{color:#b8cde4;font-size:13px}
-@media(max-width:760px){.lgrid{grid-template-columns:1fr}}
+.ltabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:22px 0 12px}
+.ltabs button{flex:none;border:0;border-radius:999px;padding:9px 16px;min-height:42px;font-weight:700;font-size:15px;background:#ffffff14;color:#cfe0f3}
+.ltabs button[aria-selected=true]{background:var(--cel);color:var(--navy)}
+.lsw{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.lsw::-webkit-scrollbar,.ltabs::-webkit-scrollbar{display:none}
+.lp{flex:0 0 100%;scroll-snap-align:start;max-height:520px;overflow-y:auto}
+.lhint{color:#8fa9c6;font-size:13px;margin:10px 0 0;text-align:center}
+.lal h4{color:var(--cel);font-size:14px;letter-spacing:.5px;text-transform:uppercase;margin:14px 0 8px}.lal h4:first-child{margin-top:0}
+.lal .lpr{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:8px;align-items:center;background:#ffffff0d;border-radius:12px;padding:8px 12px;margin-bottom:6px;font-size:15px}
+.lal .lpr b{color:var(--cel);font-size:18px;font-weight:900;text-align:center}.lal .lpr small{color:#8fa9c6;font-size:12px;display:block}.lal .lpr i{font-style:normal;font-size:13px;white-space:nowrap}
+.lpt{width:100%;border-collapse:collapse;font-size:14px}
+.lpt th{position:sticky;top:0;background:#0E2240;color:#b8cde4;font-weight:700;font-size:12px;padding:9px 4px}
+.lpt td{padding:9px 4px;text-align:center;border-top:1px solid #ffffff12}.lpt td:first-child,.lpt th:first-child{text-align:left;padding-left:8px}
+.lpt td:first-child b{color:var(--cel);margin-right:6px}.lpt .z{color:#ffffff40}
 .nav a.lv{color:#fff;background:#D93B3B}.nav a.lv::before{content:"● "}
 .V{background:#D93B3B}
 </style>
@@ -113,7 +126,14 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <div class="wrap">
 <div class="lh"><span class="dot"><i></i>EN VIVO</span><span id="lvMeta"></span></div>
 <div class="lsb" id="lvSb"></div>
-<div class="lgrid"><div><h3>Minuto a minuto</h3><div class="ltl" id="lvTl"></div></div><div><h3>En la cancha</h3><div class="lon" id="lvOn"></div><h3>Números del partido</h3><div class="lst" id="lvSt"></div></div></div>
+<div class="ltabs" id="lvTabs" role="tablist"><button data-i="0" aria-selected="true">Minuto a minuto</button><button data-i="1">Alineación</button><button data-i="2">Jugadores</button><button data-i="3">Números</button></div>
+<div class="lsw" id="lvSw">
+<div class="lp"><div class="ltl" id="lvTl"></div></div>
+<div class="lp" id="lvAl"></div>
+<div class="lp" id="lvPl"></div>
+<div class="lp"><div class="lst" id="lvSt"></div></div>
+</div>
+<p class="lhint">Desliza para ver la alineación y las estadísticas de cada jugador →</p>
 </div>
 </section>
 
@@ -657,6 +677,11 @@ $('gPrev').addEventListener('click', () => step(-1)); $('gNext').addEventListene
 $('gal').addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 
 const TI = { gol:['⚽','Gol'], golRival:['🥅','Gol'], cambio:['🔁','Cambio'], ta:['🟨','Tarjeta amarilla'], tr:['🟥','Tarjeta roja'], ti:['🎯','Tiro al arco'], pe:['❌','Pase errado'], pb:['↘️','Pérdida de balón'], at:['🧤','Atajada'] };
+(() => { const sw = $('lvSw'), tabs = $('lvTabs'); if (!sw) return;
+  const mark = i => tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', +b.dataset.i === i));
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sw.scrollTo({ left: +b.dataset.i * (sw.clientWidth + 18), behavior: 'smooth' }); mark(+b.dataset.i); } });
+  let t; sw.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => mark(Math.round(sw.scrollLeft / (sw.clientWidth + 18))), 60); }, { passive: true });
+})();
 function renderLive() {
   const m = (D.partidos||[]).find(x => x.estado === 'envivo' && x.fb);
   $('envivo').hidden = $('navLive').hidden = !m; clearInterval(window.__lt);
@@ -675,8 +700,24 @@ function renderLive() {
     else sub = nm(e.j);
     return '<div><b>'+esc(e.min)+'\'</b><span>'+ic+'</span><span>'+esc(t)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></div>';
   }).join('') || '<p class="empty">El partido está por empezar.</p>';
-  const on = RDB.enCancha(m).filter(id => P[id]).sort((a,b) => P[a].numero - P[b].numero);
-  $('lvOn').innerHTML = on.map(id => '<span><b>'+esc(P[id].numero)+'</b>'+esc(P[id].nombre)+'</span>').join('') || '<p class="empty">Alineación por confirmar.</p>';
+  const on = RDB.enCancha(m).filter(id => P[id]);
+  const cnt = (t, id) => m.ev.filter(e => e.tipo === t && e.j === id).length;
+  const badges = id => { let b = ''; const g = cnt('gol', id); if (g) b += '⚽'.repeat(g); const a = m.ev.filter(e => e.tipo === 'gol' && e.a === id).length; if (a) b += ' 🅰️'.repeat(a); if (cnt('ta', id)) b += ' 🟨'; if (cnt('tr', id)) b += ' 🟥'; return b; };
+  const inMin = id => m.cambios.find(c => c.entra === id), outMin = id => m.cambios.find(c => c.sale === id);
+  const ORD = {Portero:0, Defensa:1, Mediocampista:2, Delantero:3};
+  const sortP = arr => arr.filter(id => P[id]).sort((a,b) => (ORD[P[a].pos] ?? 9) - (ORD[P[b].pos] ?? 9) || P[a].numero - P[b].numero);
+  const row = (id, note) => '<div class="lpr"><b>'+esc(P[id].numero)+'</b><span>'+esc(P[id].nombre)+'<small>'+esc(P[id].pos)+(note?' · '+esc(note):'')+'</small></span><i>'+badges(id)+'</i></div>';
+  const out = [...new Set(m.cambios.map(c => c.sale).concat(m.tarjetas.filter(t => t.c === 'tr').map(t => t.j)))].filter(id => P[id] && !on.includes(id));
+  const bench = m.suplentes.filter(id => P[id] && !on.includes(id) && !out.includes(id));
+  $('lvAl').innerHTML = '<div class="lal">' + (on.length ? '<h4>En la cancha · '+on.length+'</h4>' + sortP(on).map(id => row(id, inMin(id) ? '🔁 Entró al '+inMin(id).min+'\'' : '')).join('') : '<p class="empty">Alineación por confirmar.</p>')
+    + (out.length ? '<h4>Salieron</h4>' + sortP(out).map(id => row(id, outMin(id) ? 'Salió al '+outMin(id).min+'\'' : 'Expulsado')).join('') : '')
+    + (bench.length ? '<h4>Suplentes</h4>' + sortP(bench).map(id => row(id, '')).join('') : '') + '</div>';
+  const ids = sortP([...new Set([...m.titulares, ...m.suplentes, ...m.cambios.map(c => c.entra), ...m.ev.map(e => e.j).filter(Boolean)])]);
+  const K = ['gol','a','ta','tr','ti','pe','pb','at'];
+  const val = (id, k) => k === 'a' ? m.ev.filter(e => e.tipo === 'gol' && e.a === id).length : cnt(k, id);
+  $('lvPl').innerHTML = ids.length ? '<table class="lpt"><thead><tr><th>Jugador</th><th title="Goles">⚽</th><th title="Asistencias">🅰️</th><th title="Amarillas">🟨</th><th title="Rojas">🟥</th><th title="Tiros al arco">🎯</th><th title="Pases errados">❌</th><th title="Pérdidas">↘️</th><th title="Atajadas">🧤</th></tr></thead><tbody>'
+    + ids.map(id => '<tr><td><b>'+esc(P[id].numero)+'</b>'+esc(P[id].nombre)+'</td>' + K.map(k => { const v = val(id, k); return '<td'+(v?'':' class="z"')+'>'+(v||'·')+'</td>'; }).join('') + '</tr>').join('') + '</tbody></table>'
+    : '<p class="empty">Las estadísticas por jugador aparecen cuando se confirma la alineación.</p>';
   const c = t => m.ev.filter(e => e.tipo === t).length;
   $('lvSt').innerHTML = [[m.gf,'Goles'],[c('ti'),'Tiros al arco'],[c('pe'),'Pases errados'],[c('pb'),'Pérdidas'],[c('ta'),'Amarillas'],[c('tr'),'Rojas']].map(([v,l]) => '<div><strong>'+v+'</strong><span>'+l+'</span></div>').join('');
 }
