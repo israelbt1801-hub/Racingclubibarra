@@ -13,7 +13,7 @@
     const conv = r.conv || {};
     const m = {
       id, rival: r.rival || 'Rival', fecha: r.fecha || '', hora: r.hora || '', cancha: r.cancha || '', local: r.local !== false, fase: r.fase || '',
-      estado: r.estado || 'programado', mvp: r.mvp || '', mt: +r.mt || 45, reloj: r.reloj || { fase: 'PRE' }, fotos: r.fotos || [],
+      estado: r.estado || 'programado', escudo: r.escudo || '', mvp: r.mvp || '', mt: +r.mt || 45, reloj: r.reloj || { fase: 'PRE' }, fotos: r.fotos || [],
       titulares: Object.keys(conv).filter(p => conv[p] === 't'), suplentes: Object.keys(conv).filter(p => conv[p] === 's'),
       ev, goles: [], tarjetas: [], cambios: [], acc: [], fb: true
     };

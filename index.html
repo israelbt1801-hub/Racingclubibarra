@@ -94,6 +94,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .live .lh span{color:#b8cde4;font-size:15px}
 .lsb{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;background:#0E2240;border:1px solid #1E3557;border-radius:22px;padding:22px 18px;text-align:center}
 .lsb .tm{font-weight:800;font-size:clamp(17px,3vw,24px);line-height:1.15}.lsb .tm img{display:block;width:54px;height:54px;object-fit:contain;margin:0 auto 8px}
+.lsb .tm .nc{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 8px;border-radius:50%;background:#ffffff1a;color:#cfe0f3;font-weight:900;font-size:18px}
 .lsb .sc{font-size:clamp(54px,10vw,88px);font-weight:900;letter-spacing:-2px;line-height:1}
 .lsb .mn{grid-column:1/-1;color:var(--cel);font-weight:800;font-size:18px}
 .lgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:22px}
@@ -688,7 +689,7 @@ function renderLive() {
   if (!m) return;
   const nm = id => P[id]?.nombre || '—';
   $('lvMeta').textContent = [m.fase, m.cancha].filter(Boolean).join(' · ');
-  const rac = '<div class="tm"><img src="img/escudo.png" alt="">Racing Club</div>', riv = '<div class="tm">'+esc(m.rival)+'</div>';
+  const rac = '<div class="tm"><img src="img/escudo.png" alt="">Racing Club</div>', riv = '<div class="tm">'+(/^data:image\//.test(m.escudo||'') ? '<img src="'+esc(m.escudo)+'" alt="">' : '<span class="nc">'+esc(m.rival.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())+'</span>')+esc(m.rival)+'</div>';
   const clock = () => { const x = RDB.minuto(m); const el = $('lvMin'); if (el) el.textContent = x.fase + ' · ' + x.txt; };
   $('lvSb').innerHTML = (m.local ? rac : riv) + '<div class="sc">'+(m.local ? m.gf+' - '+m.gc : m.gc+' - '+m.gf)+'</div>' + (m.local ? riv : rac) + '<div class="mn" id="lvMin"></div>';
   clock(); window.__lt = setInterval(clock, 1000);

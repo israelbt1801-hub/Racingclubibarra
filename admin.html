@@ -73,6 +73,10 @@ dialog::backdrop{background:#06121Fb3}
 .toast.err{background:var(--red)}
 .empty{color:var(--mut);text-align:center;padding:24px 8px}
 .login{text-align:center;padding:50px 10px}.login img{width:110px}.login p{color:var(--mut);max-width:40ch;margin:10px auto 24px}
+.crw{display:flex;gap:14px;align-items:center}
+.crp{width:96px;height:96px;border-radius:16px;background:var(--soft);border:2px dashed var(--line);display:grid;place-items:center;flex:none;overflow:hidden}.crp img{width:84px;height:84px;object-fit:contain}.crp span{font-size:12px;color:var(--mut);text-align:center}
+.sbc{display:block;width:48px;height:48px;object-fit:contain;margin:0 auto 6px}
+.lic{width:22px;height:22px;object-fit:contain;vertical-align:-5px;margin-right:6px}
 .mock{background:#FFF4CC;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
 </style>
 </head>
@@ -140,29 +144,38 @@ function renderList() {
   const tag = m => m.estado === 'envivo' ? '<span class="tag live">EN VIVO</span>' : m.estado === 'jugado' ? '<span class="tag done">' + m.gf + ' - ' + m.gc + '</span>' : '<span class="tag">Programado</span>';
   app.innerHTML = (R.mock ? '<div class="mock">Modo prueba: los datos se guardan solo en este navegador.</div>' : '')
     + '<h1>Partidos</h1><button class="btn w" id="nw">+ Nuevo partido</button><h2>Temporada 2027</h2><div class="mlist">'
-    + (ms.map(m => '<button class="mi" data-m="' + esc(m.id) + '"><div class="d">' + esc(fmt(m.fecha)) + '<span>' + esc(m.hora || '') + '</span></div><div class="r">' + (m.local ? 'vs ' : '@ ') + esc(m.rival) + '<span>' + esc([m.fase, m.cancha].filter(Boolean).join(' · ')) + '</span></div>' + tag(m) + '</button>').join('') || '<p class="empty">Aún no hay partidos. Crea el primero con el botón de arriba.</p>')
+    + (ms.map(m => '<button class="mi" data-m="' + esc(m.id) + '"><div class="d">' + esc(fmt(m.fecha)) + '<span>' + esc(m.hora || '') + '</span></div><div class="r">' + (m.escudo ? '<img class="lic" src="' + esc(m.escudo) + '" alt="">' : '') + (m.local ? 'vs ' : '@ ') + esc(m.rival) + '<span>' + esc([m.fase, m.cancha].filter(Boolean).join(' · ')) + '</span></div>' + tag(m) + '</button>').join('') || '<p class="empty">Aún no hay partidos. Crea el primero con el botón de arriba.</p>')
     + '</div>';
   $('nw').onclick = () => { view = { v: 'form' }; render(); };
   app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const m = match(b.dataset.m); view = { v: 'match', id: b.dataset.m, tab: m.estado === 'programado' && !m.titulares.length ? 'al' : 'live' }; render(); scrollTo(0, 0); });
 }
 
 function renderForm() {
-  const r = view.id ? RAW[view.id] || {} : {}; let local = r.local !== false;
+  const r = view.id ? RAW[view.id] || {} : {}; let local = r.local !== false, crest = r.escudo || '';
   app.innerHTML = '<h1>' + (view.id ? 'Editar partido' : 'Nuevo partido') + '</h1><form class="card" id="fm">'
-    + '<label class="f">Rival<input name="rival" required value="' + esc(r.rival || '') + '" placeholder="Nombre del equipo rival"></label>'
+    + '<label class="f">Rival<input name="rival" id="rv" required value="' + esc(r.rival || '') + '" placeholder="Nombre del equipo rival"></label>'
+    + '<div class="f" style="font-weight:600;font-size:14px;margin-bottom:6px">Escudo del rival</div><div class="crw"><div class="crp" id="crp"></div><div style="display:grid;gap:8px"><label class="btn ghost" style="min-height:44px;font-size:15px">📷 Subir escudo<input type="file" accept="image/*" id="crf" hidden></label><button type="button" class="btn ghost" id="crx" style="min-height:40px;font-size:14px">Quitar</button></div></div><p id="crm" style="color:var(--mut);font-size:13px;margin:6px 0 14px">PNG con fondo transparente se ve mejor.</p>'
     + '<div class="two"><label class="f">Fecha<input type="date" name="fecha" required value="' + esc(r.fecha || '') + '"></label><label class="f">Hora<input type="time" name="hora" value="' + esc(r.hora || '') + '"></label></div>'
     + '<label class="f">Cancha<input name="cancha" value="' + esc(r.cancha || '') + '" placeholder="Ej: Estadio de la Liga San Miguel"></label>'
     + '<div class="two"><label class="f">Fase<input name="fase" value="' + esc(r.fase || 'Fecha 1') + '"></label><label class="f">Minutos por tiempo<input type="number" name="mt" min="10" max="60" value="' + esc(r.mt || 45) + '"></label></div>'
     + '<div class="f" style="font-weight:600;font-size:14px;margin-bottom:6px">Condición</div><div class="seg" id="lc"><button type="button" data-l="1">Local</button><button type="button" data-l="0">Visitante</button></div>'
     + '<div class="row"><button class="btn dark" type="submit">Guardar</button><button class="btn ghost" type="button" id="cn">Cancelar</button></div>'
     + (view.id ? '<div class="row"><button class="btn red" type="button" id="dl">Eliminar partido</button></div>' : '') + '</form>';
+  const showCr = () => { $('crp').innerHTML = crest ? '<img src="' + esc(crest) + '" alt="">' : '<span>Sin escudo</span>'; $('crx').hidden = !crest; };
+  showCr();
+  $('crx').onclick = () => { crest = ''; showCr(); };
+  $('rv').onblur = () => { if (crest) return; const n = $('rv').value.trim().toLowerCase(); const prev = Object.values(RAW).find(x => x.escudo && (x.rival || '').trim().toLowerCase() === n); if (prev) { crest = prev.escudo; showCr(); $('crm').textContent = 'Usamos el escudo de un partido anterior contra este rival.'; } };
+  $('crf').onchange = e => { const f = e.target.files[0]; if (!f) return; const img = new Image(), u = URL.createObjectURL(f);
+    img.onload = () => { const enc = S => { const k = Math.min(1, S / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); let d = c.toDataURL('image/webp', 0.88); if (!/^data:image\/webp/.test(d)) d = c.toDataURL('image/png'); return d; };
+      let d = enc(200); if (d.length > 120000) d = enc(140); if (d.length > 120000) d = enc(100); URL.revokeObjectURL(u); crest = d; showCr(); $('crm').textContent = 'Escudo listo. Toca Guardar.'; };
+    img.onerror = () => toast('No se pudo leer esa imagen.', true); img.src = u; };
   const segs = () => $('lc').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.l === '1') === local));
   segs(); $('lc').onclick = e => { const b = e.target.closest('button'); if (b) { local = b.dataset.l === '1'; segs(); } };
   $('cn').onclick = () => { view = view.id ? { v: 'match', id: view.id, tab: 'live' } : { v: 'list' }; render(); };
   if ($('dl')) { let sure = false; $('dl').onclick = () => { if (!sure) { sure = true; $('dl').textContent = 'Toca otra vez para eliminar'; return; } const id = view.id; view = { v: 'list' }; W(R.remove('partidos/' + id)).then(render); }; }
   $('fm').onsubmit = e => {
     e.preventDefault(); const f = new FormData(e.target);
-    const o = { rival: f.get('rival').trim(), fecha: f.get('fecha'), hora: f.get('hora'), cancha: f.get('cancha').trim(), fase: f.get('fase').trim(), mt: +f.get('mt') || 45, local };
+    const o = { escudo: crest || null, rival: f.get('rival').trim(), fecha: f.get('fecha'), hora: f.get('hora'), cancha: f.get('cancha').trim(), fase: f.get('fase').trim(), mt: +f.get('mt') || 45, local };
     const id = view.id || R.newKey();
     const p = view.id ? R.update('partidos/' + id, o) : R.set('partidos/' + id, { ...o, estado: 'programado', reloj: { fase: 'PRE' } });
     W(p.then(() => { toast('Partido guardado'); view = { v: 'match', id, tab: view.id ? 'live' : 'al' }; render(); }));
@@ -205,8 +218,8 @@ function live(m, body, base) {
     ET: ['▶ Iniciar 2do tiempo', () => R.update(base + '/reloj', { fase: '2T', desde: R.TS() })],
     '2T': ['🏁 Finalizar partido', () => R.update(base, { estado: 'jugado', 'reloj/fase': 'FIN' })],
     FIN: ['↺ Reabrir partido', () => R.update(base, { estado: 'envivo', 'reloj/fase': '2T' })] }[rl.fase] || ['▶ Iniciar', () => {}];
-  const rac = 'Racing', riv = m.rival;
-  body.innerHTML = '<div class="sb"><div class="t"><div class="n">' + esc(m.local ? rac : riv) + '</div><div class="s">' + (m.local ? m.gf + ' - ' + m.gc : m.gc + ' - ' + m.gf) + '</div><div class="n">' + esc(m.local ? riv : rac) + '</div></div>'
+  const rac = '<img class="sbc" src="img/escudo.png" alt="">Racing', riv = (m.escudo ? '<img class="sbc" src="' + esc(m.escudo) + '" alt="">' : '') + esc(m.rival);
+  body.innerHTML = '<div class="sb"><div class="t"><div class="n">' + (m.local ? rac : riv) + '</div><div class="s">' + (m.local ? m.gf + ' - ' + m.gc : m.gc + ' - ' + m.gf) + '</div><div class="n">' + (m.local ? riv : rac) + '</div></div>'
     + '<div class="clk">' + (rl.fase === '1T' || rl.fase === '2T' ? '<i></i>' : '') + '<span id="ck"></span></div></div>'
     + '<div class="row"><button class="btn ' + (rl.fase === 'FIN' ? 'ghost' : 'dark') + ' w" id="ph">' + next[0] + '</button></div>'
     + '<div class="acts">'
