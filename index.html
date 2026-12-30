@@ -116,6 +116,13 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .lal h4{color:var(--cel);font-size:14px;letter-spacing:.5px;text-transform:uppercase;margin:14px 0 8px}.lal h4:first-child{margin-top:0}
 .lal .lpr{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:8px;align-items:center;background:#ffffff0d;border-radius:12px;padding:8px 12px;margin-bottom:6px;font-size:15px}
 .lal .lpr b{color:var(--cel);font-size:18px;font-weight:900;text-align:center}.lal .lpr small{color:#8fa9c6;font-size:12px;display:block}.lal .lpr i{font-style:normal;font-size:13px;white-space:nowrap}
+.lpitch{position:relative;border-radius:18px;padding:16px 4px;margin-bottom:8px;background:repeating-linear-gradient(180deg,#1E7A46 0 52px,#1B6F40 52px 104px);display:grid;gap:14px;overflow:hidden}
+.lpitch::before{content:"";position:absolute;inset:8px;border:2px solid #ffffff55;border-radius:10px;pointer-events:none}
+.lpitch i{position:absolute;left:8px;right:8px;top:50%;border-top:2px solid #ffffff55}
+.lprow{position:relative;display:flex;justify-content:space-evenly;gap:2px}
+.lpch{display:flex;flex-direction:column;align-items:center;gap:3px;width:64px;font-size:12px;font-weight:700;text-align:center;line-height:1.1;text-shadow:0 1px 2px #0009}
+.lpch b{width:36px;height:36px;border-radius:50%;background:#fff;color:#0A1E3A;display:grid;place-items:center;font-size:15px;font-weight:900;text-shadow:none;box-shadow:0 2px 6px #0005}
+.lpch em{font-style:normal;font-size:11px}.lpch.x b{background:#ffffff33;color:#fff}
 .lpt{width:100%;border-collapse:collapse;font-size:14px}
 .lpt th{position:sticky;top:0;background:#0E2240;color:#b8cde4;font-weight:700;font-size:12px;padding:9px 4px}
 .lpt td{padding:9px 4px;text-align:center;border-top:1px solid #ffffff12}.lpt td:first-child,.lpt th:first-child{text-align:left;padding-left:8px}
@@ -710,7 +717,9 @@ function renderLive() {
   const row = (id, note) => '<div class="lpr"><b>'+esc(P[id].numero)+'</b><span>'+esc(P[id].nombre)+'<small>'+esc(P[id].pos)+(note?' · '+esc(note):'')+'</small></span><i>'+badges(id)+'</i></div>';
   const out = [...new Set(m.cambios.map(c => c.sale).concat(m.tarjetas.filter(t => t.c === 'tr').map(t => t.j)))].filter(id => P[id] && !on.includes(id));
   const bench = m.suplentes.filter(id => P[id] && !on.includes(id) && !out.includes(id));
-  $('lvAl').innerHTML = '<div class="lal">' + (on.length ? '<h4>En la cancha · '+on.length+'</h4>' + sortP(on).map(id => row(id, inMin(id) ? '🔁 Entró al '+inMin(id).min+'\'' : '')).join('') : '<p class="empty">Alineación por confirmar.</p>')
+  const short = id => { const n = (P[id]?.nombre || '').split(' '); return n.length > 1 ? n[n.length - 1] : n[0]; };
+  const pitchH = m.titulares.length ? '<h4>Formación '+esc(m.form)+'</h4><div class="lpitch"><i></i>' + RDB.lineas(m, P).slice().reverse().map(r => '<div class="lprow">' + r.map(id => id ? '<span class="lpch"><b>'+esc(P[id].numero)+'</b>'+esc(short(id))+(badges(id)?'<em>'+badges(id)+'</em>':'')+'</span>' : '<span class="lpch x"><b>✕</b>Expulsado</span>').join('') + '</div>').join('') + '</div>' : '';
+  $('lvAl').innerHTML = '<div class="lal">' + pitchH + (on.length ? '<h4>En la cancha · '+on.length+'</h4>' + sortP(on).map(id => row(id, inMin(id) ? '🔁 Entró al '+inMin(id).min+'\'' : '')).join('') : '<p class="empty">Alineación por confirmar.</p>')
     + (out.length ? '<h4>Salieron</h4>' + sortP(out).map(id => row(id, outMin(id) ? 'Salió al '+outMin(id).min+'\'' : 'Expulsado')).join('') : '')
     + (bench.length ? '<h4>Suplentes</h4>' + sortP(bench).map(id => row(id, '')).join('') : '') + '</div>';
   const ids = sortP([...new Set([...m.titulares, ...m.suplentes, ...m.cambios.map(c => c.entra), ...m.ev.map(e => e.j).filter(Boolean)])]);

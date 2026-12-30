@@ -13,7 +13,7 @@
     const conv = r.conv || {};
     const m = {
       id, rival: r.rival || 'Rival', fecha: r.fecha || '', hora: r.hora || '', cancha: r.cancha || '', local: r.local !== false, fase: r.fase || '',
-      estado: r.estado || 'programado', escudo: r.escudo || '', mvp: r.mvp || '', mt: +r.mt || 45, reloj: r.reloj || { fase: 'PRE' }, fotos: r.fotos || [],
+      estado: r.estado || 'programado', escudo: r.escudo || '', form: r.form || '4-4-2', mvp: r.mvp || '', mt: +r.mt || 45, reloj: r.reloj || { fase: 'PRE' }, fotos: r.fotos || [],
       titulares: Object.keys(conv).filter(p => conv[p] === 't'), suplentes: Object.keys(conv).filter(p => conv[p] === 's'),
       ev, goles: [], tarjetas: [], cambios: [], acc: [], fb: true
     };
@@ -33,6 +33,19 @@
     if (rl.fase === 'ET') return { txt: 'ET', min: m.mt, fase: 'Entretiempo' };
     if (rl.fase === 'FIN') return { txt: 'Final', min: 2 * m.mt, fase: 'Final' };
     return { txt: 'Previa', min: 0, fase: 'Por empezar' };
+  };
+  R.FORMS = { '4-4-2': [4, 4, 2], '4-3-3': [4, 3, 3], '3-5-2': [3, 5, 2], '5-3-2': [5, 3, 2] };
+  R.MAX_TIT = 11; R.MAX_CAMBIOS = 7;
+  // Líneas de la formación, de atrás hacia adelante: [[portero],[defensas],[medios],[delanteros]]
+  R.lineas = (m, P) => {
+    const ORD = { Portero: 0, Defensa: 1, Mediocampista: 2, Delantero: 3 };
+    const slots = m.titulares.filter(id => P[id]).sort((a, b) => (ORD[P[a].pos] ?? 9) - (ORD[P[b].pos] ?? 9) || P[a].numero - P[b].numero);
+    for (const c of m.cambios) { const i = slots.indexOf(c.sale); if (i >= 0) slots[i] = c.entra; }
+    for (const t of m.tarjetas) if (t.c === 'tr') { const i = slots.indexOf(t.j); if (i >= 0) slots[i] = null; }
+    const out = [slots.slice(0, 1)]; let k = 1;
+    for (const n of (R.FORMS[m.form] || R.FORMS['4-4-2'])) { out.push(slots.slice(k, k + n)); k += n; }
+    if (slots.length > k) out[out.length - 1] = out[out.length - 1].concat(slots.slice(k));
+    return out;
   };
   R.enCancha = m => {
     const s = new Set(m.titulares);
