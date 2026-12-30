@@ -81,7 +81,12 @@ dialog::backdrop{background:#06121Fb3}
 .pitch::before{content:"";position:absolute;inset:8px;border:2px solid #ffffff55;border-radius:10px;pointer-events:none}
 .pitch .pl-l{position:absolute;left:8px;right:8px;top:50%;border-top:2px solid #ffffff55}
 .prow{position:relative;display:flex;justify-content:space-evenly;gap:4px}
-.pch{display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;font-size:11px;font-weight:700;width:62px;text-align:center;line-height:1.1;text-shadow:0 1px 2px #0008}
+.pch{display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;font-size:11px;font-weight:700;width:62px;text-align:center;line-height:1.1;text-shadow:0 1px 2px #0008;background:none;border:0;padding:0}
+.pch[data-s]{cursor:pointer}.pch[data-s]:active b{background:var(--cel)}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fgrid button{border:0;border-radius:12px;min-height:42px;background:#fff;font-weight:800;font-size:14px;color:var(--mut);box-shadow:0 1px 0 var(--line)}
+.fgrid button[aria-pressed=true]{background:var(--navy);color:#fff}
+.hint{color:var(--mut);font-size:13px;text-align:center;margin:8px 0 0}
 .pch b{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:15px;font-weight:900;text-shadow:none;box-shadow:0 2px 6px #0004}
 .pch.em b{background:#ffffff33;color:#fff}
 .seg button.off{opacity:.35}
@@ -207,16 +212,19 @@ function renderMatch() {
   live(m, body, base);
 }
 
-function pitch(m) {
-  const L = R.lineas(m, P).slice().reverse();
-  const short = id => { const n = (P[id]?.nombre || '').split(' '); return n.length > 1 ? n[n.length - 1] : n[0]; };
-  return '<div class="pitch"><div class="pl-l"></div>' + L.map(row => '<div class="prow">' + (row.length ? row.map(id => id ? '<span class="pch"><b>' + esc(num(id)) + '</b>' + esc(short(id)) + '</span>' : '<span class="pch em"><b>✕</b>Expulsado</span>').join('') : '<span class="pch em"><b>?</b></span>') + '</div>').join('') + '</div>';
+function pitch(m, edit) {
+  const lines = R.lineas(m, P), ord = R.orden(m, P), n = R.FORMS[m.form] || R.FORMS['4-4-2'];
+  const short = id => { const x = (P[id]?.nombre || '').split(' '); return x.length > 1 ? x[x.length - 1] : x[0]; };
+  // índice de cada casilla: portero 0, luego cada línea
+  let k = 0; const idx = [[0]].concat(n.map(c => Array.from({ length: c }, () => ++k)));
+  const rows = idx.map((ix, li) => ix.map((s, j) => ({ s, id: (lines[li] || [])[j] })));
+  return '<div class="pitch"><div class="pl-l"></div>' + rows.reverse().map(row => '<div class="prow">' + row.map(({ s, id }) => id ? '<button type="button" class="pch"' + (edit && ord[s] ? ' data-s="' + s + '"' : '') + '><b>' + esc(num(id)) + '</b>' + esc(short(id)) + '</button>' : '<span class="pch em"><b>' + (s < ord.length ? '✕' : '?') + '</b>' + (s < ord.length ? 'Expulsado' : '') + '</span>').join('') + '</div>').join('') + '</div>';
 }
 function lineup(m, body, base) {
   const conv = (RAW[view.id] || {}).conv || {};
   const nT = m.titulares.length, nS = m.suplentes.length, full = nT >= R.MAX_TIT;
-  body.innerHTML = '<h2 style="margin-top:6px">Formación</h2><div class="seg" id="fmn">' + Object.keys(R.FORMS).map(f => '<button data-f="' + f + '" aria-pressed="' + (m.form === f) + '">' + f + '</button>').join('') + '</div>'
-    + pitch(m)
+  body.innerHTML = '<h2 style="margin-top:6px">Formación</h2><div class="fgrid" id="fmn">' + Object.keys(R.FORMS).map(f => '<button data-f="' + f + '" aria-pressed="' + (m.form === f) + '">' + f + '</button>').join('') + '</div>'
+    + pitch(m, true) + (m.titulares.length ? '<p class="hint">Toca un jugador en la cancha para cambiarlo de posición.</p>' : '')
     + '<div class="cnt" style="margin-top:14px"><span class="' + (nT === R.MAX_TIT ? 'okc' : '') + '">Titulares: ' + nT + '/' + R.MAX_TIT + '</span><span>Suplentes: ' + nS + '</span></div>'
     + J.map(j => '<div class="pl"><div class="no">' + esc(j.numero) + '</div><div><b>' + esc(j.nombre) + '</b><small>' + esc(j.pos) + (j.lesionado ? ' · Lesionado' : '') + '</small></div><div class="seg" data-p="' + esc(j.id) + '">'
       + [['t','Titular'],['s','Suplente'],['','No va']].map(([v,l]) => '<button data-v="' + v + '" aria-pressed="' + ((conv[j.id] || '') === v) + '"' + (v === 't' && full && conv[j.id] !== 't' ? ' class="off"' : '') + '>' + l + '</button>').join('') + '</div></div>').join('')
@@ -226,6 +234,12 @@ function lineup(m, body, base) {
     if (v === 't' && conv[s.dataset.p] !== 't' && m.titulares.length >= R.MAX_TIT) return toast('Ya tienes ' + R.MAX_TIT + ' titulares. Pasa uno a suplente primero.', true);
     W(R.set(base + '/conv/' + s.dataset.p, v || null)); });
   $('fmn').onclick = e => { const b = e.target.closest('button'); if (b) W(R.set(base + '/form', b.dataset.f)); };
+  body.querySelectorAll('.pch[data-s]').forEach(c => c.onclick = async () => {
+    const ord = R.orden(m, P), i = +c.dataset.s, cur = ord[i];
+    const r = await pick('¿Quién juega en esta posición?', ord.filter(id => id !== cur), { min: 0, nomin: true }); if (!r || !r.j) return;
+    const k = ord.indexOf(r.j); ord[k] = cur; ord[i] = r.j;
+    W(R.set(base + '/slots', ord)).then(() => toast('Posición actualizada'));
+  });
   $('go').onclick = () => { view.tab = 'live'; render(); scrollTo(0, 0); };
   $('ed').onclick = () => { view = { v: 'form', id: view.id }; render(); };
 }
@@ -292,7 +306,7 @@ async function action(t, base) {
 function pick(title, players, o) {
   return new Promise(done => {
     const d = $('pk'), b = $('pkb');
-    b.innerHTML = '<h3>' + esc(title) + '</h3><div class="mn">Minuto <input type="number" inputmode="numeric" id="pmn" min="0" max="130" value="' + esc(o.min) + '"></div>'
+    b.innerHTML = '<h3>' + esc(title) + '</h3><div class="mn"' + (o.nomin ? ' hidden' : '') + '>Minuto <input type="number" inputmode="numeric" id="pmn" min="0" max="130" value="' + esc(o.min) + '"></div>'
       + (players ? '<div class="pg">' + (o.none ? '<button class="pb none" data-j="">' + esc(o.none) + '</button>' : '') + players.map(p => '<button class="pb" data-j="' + esc(p) + '"><b>' + esc(num(p)) + '</b>' + esc(nm(p)) + '</button>').join('') + '</div>' : '')
       + '<div class="row">' + (o.confirm ? '<button class="btn dark" id="pok">Confirmar</button>' : '') + '<button class="btn ghost" id="pcl">Cancelar</button></div>';
     let res = null;

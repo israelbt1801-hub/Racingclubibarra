@@ -13,7 +13,7 @@
     const conv = r.conv || {};
     const m = {
       id, rival: r.rival || 'Rival', fecha: r.fecha || '', hora: r.hora || '', cancha: r.cancha || '', local: r.local !== false, fase: r.fase || '',
-      estado: r.estado || 'programado', escudo: r.escudo || '', form: r.form || '4-4-2', mvp: r.mvp || '', mt: +r.mt || 45, reloj: r.reloj || { fase: 'PRE' }, fotos: r.fotos || [],
+      estado: r.estado || 'programado', escudo: r.escudo || '', form: r.form || '4-4-2', slots: Array.isArray(r.slots) ? r.slots : Object.keys(r.slots || {}).sort((a, b) => a - b).map(k => r.slots[k]), mvp: r.mvp || '', mt: +r.mt || 45, reloj: r.reloj || { fase: 'PRE' }, fotos: r.fotos || [],
       titulares: Object.keys(conv).filter(p => conv[p] === 't'), suplentes: Object.keys(conv).filter(p => conv[p] === 's'),
       ev, goles: [], tarjetas: [], cambios: [], acc: [], fb: true
     };
@@ -34,12 +34,20 @@
     if (rl.fase === 'FIN') return { txt: 'Final', min: 2 * m.mt, fase: 'Final' };
     return { txt: 'Previa', min: 0, fase: 'Por empezar' };
   };
-  R.FORMS = { '4-4-2': [4, 4, 2], '4-3-3': [4, 3, 3], '3-5-2': [3, 5, 2], '5-3-2': [5, 3, 2] };
+  R.FORMS = { '4-4-2': [4, 4, 2], '4-3-3': [4, 3, 3], '4-5-1': [4, 5, 1], '3-4-3': [3, 4, 3], '3-5-2': [3, 5, 2], '3-1-5-1': [3, 1, 5, 1], '5-3-2': [5, 3, 2], '5-4-1': [5, 4, 1], '4-2-2-2': [4, 2, 2, 2], '4-2-3-1': [4, 2, 3, 1], '2-4-4': [2, 4, 4], '2-5-3': [2, 5, 3] };
   R.MAX_TIT = 11; R.MAX_CAMBIOS = 7;
   // Líneas de la formación, de atrás hacia adelante: [[portero],[defensas],[medios],[delanteros]]
+  // Orden de los titulares en la cancha: el que eligió el DT (m.slots) o, si no, por puesto y número
+  R.orden = (m, P) => {
+    const ORD = { Portero: 0, Defensa: 1, Mediocampista: 2, Delantero: 3 };
+    const tit = m.titulares.filter(id => P[id]);
+    const def = [...tit].sort((a, b) => (ORD[P[a].pos] ?? 9) - (ORD[P[b].pos] ?? 9) || P[a].numero - P[b].numero);
+    const sl = (m.slots || []).filter((id, i, a) => id && tit.includes(id) && a.indexOf(id) === i);
+    return sl.length ? sl.concat(def.filter(id => !sl.includes(id))) : def;
+  };
   R.lineas = (m, P) => {
     const ORD = { Portero: 0, Defensa: 1, Mediocampista: 2, Delantero: 3 };
-    const slots = m.titulares.filter(id => P[id]).sort((a, b) => (ORD[P[a].pos] ?? 9) - (ORD[P[b].pos] ?? 9) || P[a].numero - P[b].numero);
+    const slots = R.orden(m, P);
     for (const c of m.cambios) { const i = slots.indexOf(c.sale); if (i >= 0) slots[i] = c.entra; }
     for (const t of m.tarjetas) if (t.c === 'tr') { const i = slots.indexOf(t.j); if (i >= 0) slots[i] = null; }
     const out = [slots.slice(0, 1)]; let k = 1;
