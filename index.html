@@ -44,7 +44,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <div class="wrap">
 <a class="brand" href="#inicio"><img src="img/escudo.png" alt="">RACING CLUB</a>
 <nav class="nav" aria-label="Secciones">
-<a href="#partidos">Partidos</a><a href="#numeros">Estadísticas</a><a href="#plantel">Plantel</a><a href="#tienda">Tienda</a><a href="#galeria">Galería</a><a href="#historia">Historia</a><a href="#auspiciantes">Sponsors</a>
+<a href="#envivo" class="lv" id="navLive" hidden>En vivo</a><a href="#partidos">Partidos</a><a href="#numeros">Estadísticas</a><a href="#plantel">Plantel</a><a href="#tienda">Tienda</a><a href="#galeria">Galería</a><a href="#historia">Historia</a><a href="#auspiciantes">Sponsors</a>
 </nav>
 </div>
 </header>
@@ -82,6 +82,38 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <div class="meta" id="nMeta"></div>
 <div class="clock" id="clock"></div>
 </div>
+</div>
+</section>
+
+<style>
+.live{background:linear-gradient(180deg,#06121F,#0A1E3A);color:#fff;padding:40px 0 48px;border-bottom:4px solid var(--cel)}
+.live .lh{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.live .dot{display:inline-flex;align-items:center;gap:8px;background:#D93B3B;color:#fff;font-weight:800;font-size:13px;letter-spacing:1px;border-radius:999px;padding:6px 12px}
+.live .dot i{width:8px;height:8px;border-radius:50%;background:#fff;animation:lvp 1.2s infinite}
+@keyframes lvp{50%{opacity:.25}}
+.live .lh span{color:#b8cde4;font-size:15px}
+.lsb{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;background:#0E2240;border:1px solid #1E3557;border-radius:22px;padding:22px 18px;text-align:center}
+.lsb .tm{font-weight:800;font-size:clamp(17px,3vw,24px);line-height:1.15}.lsb .tm img{display:block;width:54px;height:54px;object-fit:contain;margin:0 auto 8px}
+.lsb .sc{font-size:clamp(54px,10vw,88px);font-weight:900;letter-spacing:-2px;line-height:1}
+.lsb .mn{grid-column:1/-1;color:var(--cel);font-weight:800;font-size:18px}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:22px}
+.lgrid h3{font-size:18px;margin:0 0 10px;color:var(--cel)}
+.ltl{display:grid;gap:8px;max-height:420px;overflow:auto}
+.ltl div{display:grid;grid-template-columns:44px 28px minmax(0,1fr);gap:8px;align-items:center;background:#ffffff0d;border-radius:12px;padding:9px 12px;font-size:15px}
+.ltl b{color:var(--cel)}.ltl small{display:block;color:#b8cde4;font-size:13px}
+.lon{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:18px}
+.lon span{background:#ffffff0d;border-radius:10px;padding:7px 10px;font-size:14px}.lon b{color:var(--cel);margin-right:6px}
+.lst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lst div{background:#ffffff0d;border-radius:12px;padding:10px 12px}.lst strong{display:block;font-size:26px;font-weight:900}.lst span{color:#b8cde4;font-size:13px}
+@media(max-width:760px){.lgrid{grid-template-columns:1fr}}
+.nav a.lv{color:#fff;background:#D93B3B}.nav a.lv::before{content:"● "}
+.V{background:#D93B3B}
+</style>
+<section class="live" id="envivo" hidden>
+<div class="wrap">
+<div class="lh"><span class="dot"><i></i>EN VIVO</span><span id="lvMeta"></span></div>
+<div class="lsb" id="lvSb"></div>
+<div class="lgrid"><div><h3>Minuto a minuto</h3><div class="ltl" id="lvTl"></div></div><div><h3>En la cancha</h3><div class="lon" id="lvOn"></div><h3>Números del partido</h3><div class="lst" id="lvSt"></div></div></div>
 </div>
 </section>
 
@@ -144,6 +176,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <div class="kpis" id="kpis"></div>
 <div class="boards">
 <div><h3>Goleadores</h3><div id="scorers"></div></div>
+<div><h3>Asistencias</h3><div id="assists"></div></div>
 <div><h3>Jugador del partido</h3><div id="mvps"></div><a class="vote" href="https://www.instagram.com/racing_club_ibarra/" target="_blank" rel="noopener">⭐ Vota al MVP en Instagram</a><p class="vnote">Después de cada partido abrimos la votación en nuestras historias.</p></div>
 <div><h3>Racha</h3><div class="form" id="form"></div></div>
 </div>
@@ -417,6 +450,8 @@ footer .f{display:flex;align-items:center;gap:14px}footer img{height:60px}footer
 </div>
 </footer>
 
+<script src="js/firebase-config.js"></script>
+<script src="js/rdb.js"></script>
 <script>
 
 {
@@ -426,15 +461,17 @@ const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','
 const parse = (d, h) => { const [y,m,dd] = d.split('-').map(Number); const [hh,mm] = (h||'00:00').split(':').map(Number); return new Date(y, m-1, dd, hh, mm); };
 const fmt = d => { const x = parse(d); return x.getDate() + ' ' + MES[x.getMonth()]; };
 const res = p => p.gf > p.gc ? 'W' : p.gf < p.gc ? 'L' : 'D';
-const RL = {W:'G', D:'E', L:'P'}, RN = {W:'Ganado', D:'Empate', L:'Perdido', P:'Próximo'};
+const RL = {W:'G', D:'E', L:'P'}, RN = {W:'Ganado', D:'Empate', L:'Perdido', P:'Próximo', V:'En vivo'};
 let D, P = {};
 
 function stats(id) {
-  const s = {pj:0, g:0, mvp:0, goles:[]};
+  const s = {pj:0, g:0, a:0, ta:0, tr:0, ti:0, pe:0, pb:0, at:0, mvp:0, goles:[]};
   for (const m of D.partidos) {
     if (m.estado !== 'jugado') continue;
-    if ((m.titulares||[]).includes(id)) s.pj++;
-    for (const g of m.goles||[]) if (g.j === id) { s.g++; s.goles.push({rival:m.rival, fecha:m.fecha, min:g.min}); }
+    if ((m.titulares||[]).includes(id) || (m.cambios||[]).some(c => c.entra === id)) s.pj++;
+    for (const g of m.goles||[]) { if (g.j === id) { s.g++; s.goles.push({rival:m.rival, fecha:m.fecha, min:g.min}); } if (g.a === id) s.a++; }
+    for (const t of m.tarjetas||[]) if (t.j === id) s[t.c]++;
+    for (const x of m.acc||[]) if (x.j === id && x.tipo in s) s[x.tipo]++;
     if (m.mvp === id) s.mvp++;
   }
   return s;
@@ -459,12 +496,12 @@ function renderNext() {
     const s = Math.max(0, Math.floor((t - new Date())/1000));
     $('clock').innerHTML = [[Math.floor(s/86400),'días'],[Math.floor(s%86400/3600),'horas'],[Math.floor(s%3600/60),'min'],[s%60,'seg']].map(([a,b]) => '<div><strong>'+a+'</strong><span>'+b+'</span></div>').join('');
   };
-  tick(); setInterval(tick, 1000);
+  tick(); clearInterval(window.__nt); window.__nt = setInterval(tick, 1000);
 }
 
 function card(m) {
-  const pl = m.estado === 'jugado', r = pl ? res(m) : 'P';
-  return '<div class="fc"><small>'+esc(m.fase||'Liga San Miguel')+'</small><div class="d">'+esc(fmt(m.fecha))+' · '+esc(m.hora||'Hora por confirmar')+'</div><div class="t"><span>'+(m.local?'vs ':'@ ')+esc(m.rival)+'</span>'+(pl?'<b>'+esc(m.gf)+'-'+esc(m.gc)+'</b>':'')+'</div><div style="margin-top:12px"><span class="badge '+r+'">'+RN[r]+'</span></div></div>';
+  const pl = m.estado === 'jugado', r = pl ? res(m) : m.estado === 'envivo' ? 'V' : 'P';
+  return '<div class="fc"><small>'+esc(m.fase||'Liga San Miguel')+'</small><div class="d">'+esc(fmt(m.fecha))+' · '+esc(m.hora||'Hora por confirmar')+'</div><div class="t"><span>'+(m.local?'vs ':'@ ')+esc(m.rival)+'</span>'+(pl||r==='V'?'<b>'+esc(m.gf)+'-'+esc(m.gc)+'</b>':'')+'</div><div style="margin-top:12px"><span class="badge '+r+'">'+RN[r]+'</span></div></div>';
 }
 
 function renderMatches() {
@@ -472,11 +509,13 @@ function renderMatches() {
   if (!list.length) { const msg = '<p class="empty">El calendario se publica después de la inauguración del 10 de enero. Nuestro debut: fecha por confirmar.</p>'; $('fx').innerHTML = msg; $('matches').innerHTML = msg; return; }
   $('fx').innerHTML = list.map(card).join('');
   $('matches').innerHTML = list.map(m => {
-    const pl = m.estado === 'jugado', r = pl ? res(m) : 'P';
-    const goles = (m.goles||[]).map(g => '<li>'+esc(P[g.j]?.nombre||'—')+' · '+esc(g.min)+'\'</li>').join('') || '<li>Sin goles</li>';
+    const pl = m.estado === 'jugado', r = pl ? res(m) : m.estado === 'envivo' ? 'V' : 'P';
+    const goles = (m.goles||[]).map(g => '<li>'+esc(P[g.j]?.nombre||'—')+' · '+esc(g.min)+'\''+(g.a?' <span style="opacity:.7">(asist. '+esc(P[g.a]?.nombre||'—')+')</span>':'')+'</li>').join('') || '<li>Sin goles</li>';
+    const tj = (m.tarjetas||[]).map(t => '<li>'+(t.c==='tr'?'🟥':'🟨')+' '+esc(P[t.j]?.nombre||'—')+' · '+esc(t.min)+'\'</li>').join('');
+    const cb = (m.cambios||[]).map(c => '<li>🔁 '+esc(c.min)+'\' Entra '+esc(P[c.entra]?.nombre||'—')+' · sale '+esc(P[c.sale]?.nombre||'—')+'</li>').join('');
     const fotos = (m.fotos||[]).map(f => '<img src="'+esc(f)+'" alt="Foto del partido">').join('');
-    return '<details class="match"><summary><div class="date">'+esc(fmt(m.fecha))+'<span>'+esc(m.hora||'Por confirmar')+'</span></div><div class="rival">'+(m.local?'vs ':'@ ')+esc(m.rival)+'<span>'+esc(m.fase||'')+' · '+esc(m.cancha)+'</span></div><div class="score">'+(pl?esc(m.gf)+' - '+esc(m.gc):'')+'<span class="badge '+r+'">'+RN[r]+'</span></div></summary>'
-      + (pl ? '<div class="detail"><div><h3>Goles de Racing</h3><ul>'+goles+'</ul></div><div><h3>Jugador del partido</h3>'+esc(P[m.mvp]?.nombre||'Por votar')+'</div>'+(fotos?'<div><h3>Fotos</h3><div class="thumbs">'+fotos+'</div></div>':'')+'</div>' : '<div class="detail"><div>Rival, hora y cancha se confirman con el calendario oficial de la liga.</div></div>')
+    return '<details class="match"><summary><div class="date">'+esc(fmt(m.fecha))+'<span>'+esc(m.hora||'Por confirmar')+'</span></div><div class="rival">'+(m.local?'vs ':'@ ')+esc(m.rival)+'<span>'+esc(m.fase||'')+' · '+esc(m.cancha)+'</span></div><div class="score">'+(pl||r==='V'?esc(m.gf)+' - '+esc(m.gc):'')+'<span class="badge '+r+'">'+RN[r]+'</span></div></summary>'
+      + (pl || r==='V' ? '<div class="detail"><div><h3>Goles de Racing</h3><ul>'+goles+'</ul></div>'+(tj?'<div><h3>Tarjetas</h3><ul>'+tj+'</ul></div>':'')+(cb?'<div><h3>Cambios</h3><ul>'+cb+'</ul></div>':'')+'<div><h3>Jugador del partido</h3>'+esc(P[m.mvp]?.nombre||(r==='V'?'Al final del partido':'Por votar'))+'</div>'+(fotos?'<div><h3>Fotos</h3><div class="thumbs">'+fotos+'</div></div>':'')+'</div>' : '<div class="detail"><div>Rival, hora y cancha se confirman con el calendario oficial de la liga.</div></div>')
       + '</details>';
   }).join('');
 }
@@ -494,6 +533,7 @@ function renderNums() {
     $(el).innerHTML = rows.map(x => '<div class="row"><span>'+esc(x.j.nombre)+'</span><div class="bar"><i style="width:'+(x.v/max*100)+'%"></i></div><b>'+x.v+'</b></div>').join('') || '<p class="empty">'+txt+'</p>';
   };
   board('g','scorers','El primer gol de la temporada está por llegar.');
+  board('a','assists','Las asistencias se anotan en vivo en cada partido.');
   board('mvp','mvps','La hinchada vota al jugador del partido en las historias de Instagram.');
   $('form').innerHTML = pl.slice(-5).map(m => { const r = res(m); return '<b class="'+r+'" title="'+esc(m.rival)+' '+m.gf+'-'+m.gc+'">'+RL[r]+'</b>'; }).join('') || '<p class="empty">Los últimos 5 resultados aparecerán aquí.</p>';
 }
@@ -522,7 +562,7 @@ function openPlayer(id) {
   document.querySelector('.dh .pp')?.remove();
   if (j.foto) { const im = document.createElement('img'); im.className = 'pp'; im.src = j.foto; im.alt = ''; $('pd').querySelector('.dh').prepend(im); }
   $('pdPos').textContent = [j.pos, '#' + j.numero, j.desde ? 'En Racing desde ' + j.desde : ''].filter(Boolean).join(' · ');
-  $('pdStats').innerHTML = [[s.pj,'Partidos'],[s.g,'Goles'],[s.mvp,'MVP'],[s.pj?(s.g/s.pj).toFixed(1):'0','Goles/PJ']].map(([v,l]) => '<div><strong>'+v+'</strong><span>'+l+'</span></div>').join('');
+  $('pdStats').innerHTML = [[s.pj,'Partidos'],[s.g,'Goles'],[s.a,'Asistencias'],[s.mvp,'MVP'],[s.ta+'/'+s.tr,'Tarjetas 🟨/🟥'],[s.ti,'Tiros al arco'],[s.pe,'Pases errados'],[s.pb,'Pérdidas']].map(([v,l]) => '<div><strong>'+v+'</strong><span>'+l+'</span></div>').join('');
   $('pdInj').textContent = j.lesionado ? '✚ Lesionado' : '✓ Habilitado'; $('pdInj').classList.toggle('ok', !j.lesionado);
   const fs = (j.fotos||[]); $('pdFotosH').hidden = $('pdFotos').hidden = !fs.length; $('pdFotos').innerHTML = fs.map(f => '<img src="'+esc(f)+'" alt="'+esc(j.nombre)+'" loading="lazy">').join('');
   $('pdBio').textContent = j.historia || 'Pronto contaremos su historia con la camiseta de Racing.';
@@ -616,9 +656,40 @@ const step = d => { const g = $('gal'); g.scrollBy({left: d * ((g.firstElementCh
 $('gPrev').addEventListener('click', () => step(-1)); $('gNext').addEventListener('click', () => step(1));
 $('gal').addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 
+const TI = { gol:['⚽','Gol'], golRival:['🥅','Gol'], cambio:['🔁','Cambio'], ta:['🟨','Tarjeta amarilla'], tr:['🟥','Tarjeta roja'], ti:['🎯','Tiro al arco'], pe:['❌','Pase errado'], pb:['↘️','Pérdida de balón'], at:['🧤','Atajada'] };
+function renderLive() {
+  const m = (D.partidos||[]).find(x => x.estado === 'envivo' && x.fb);
+  $('envivo').hidden = $('navLive').hidden = !m; clearInterval(window.__lt);
+  if (!m) return;
+  const nm = id => P[id]?.nombre || '—';
+  $('lvMeta').textContent = [m.fase, m.cancha].filter(Boolean).join(' · ');
+  const rac = '<div class="tm"><img src="img/escudo.png" alt="">Racing Club</div>', riv = '<div class="tm">'+esc(m.rival)+'</div>';
+  const clock = () => { const x = RDB.minuto(m); const el = $('lvMin'); if (el) el.textContent = x.fase + ' · ' + x.txt; };
+  $('lvSb').innerHTML = (m.local ? rac : riv) + '<div class="sc">'+(m.local ? m.gf+' - '+m.gc : m.gc+' - '+m.gf)+'</div>' + (m.local ? riv : rac) + '<div class="mn" id="lvMin"></div>';
+  clock(); window.__lt = setInterval(clock, 1000);
+  $('lvTl').innerHTML = [...m.ev].reverse().map(e => {
+    const [ic, lb] = TI[e.tipo] || ['•', e.tipo]; let t = lb, sub = '';
+    if (e.tipo === 'gol') { t = '¡Gol de Racing! ' + nm(e.j); sub = e.a ? 'Asistencia de ' + nm(e.a) : ''; }
+    else if (e.tipo === 'golRival') t = 'Gol de ' + m.rival;
+    else if (e.tipo === 'cambio') { t = 'Entra ' + nm(e.entra); sub = 'Sale ' + nm(e.sale); }
+    else sub = nm(e.j);
+    return '<div><b>'+esc(e.min)+'\'</b><span>'+ic+'</span><span>'+esc(t)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></div>';
+  }).join('') || '<p class="empty">El partido está por empezar.</p>';
+  const on = RDB.enCancha(m).filter(id => P[id]).sort((a,b) => P[a].numero - P[b].numero);
+  $('lvOn').innerHTML = on.map(id => '<span><b>'+esc(P[id].numero)+'</b>'+esc(P[id].nombre)+'</span>').join('') || '<p class="empty">Alineación por confirmar.</p>';
+  const c = t => m.ev.filter(e => e.tipo === t).length;
+  $('lvSt').innerHTML = [[m.gf,'Goles'],[c('ti'),'Tiros al arco'],[c('pe'),'Pases errados'],[c('pb'),'Pérdidas'],[c('ta'),'Amarillas'],[c('tr'),'Rojas']].map(([v,l]) => '<div><strong>'+v+'</strong><span>'+l+'</span></div>').join('');
+}
+
 fetch('data.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(d => {
   D = d; for (const j of D.jugadores) P[j.id] = j;
   renderRest(); renderNext(); renderMatches(); renderNums(); renderSquad(); renderShop();
+  D.base = D.partidos;
+  if (window.RDB) RDB.init().then(ok => { if (ok) RDB.on('partidos', v => {
+    const fb = Object.entries(v || {}).map(([id, r]) => RDB.toMatch(id, r)), ids = new Set(fb.map(x => x.id));
+    D.partidos = D.base.filter(x => !ids.has(x.id)).concat(fb);
+    renderNext(); renderMatches(); renderNums(); renderSquad(); renderLive();
+  }); });
 (() => { const T = new Date('2027-01-10T00:00:00-05:00').getTime(); const el = $('sClock');
   const f = () => { let d = Math.max(0, T - Date.now()); const u=[[86400000,'días'],[3600000,'horas'],[60000,'min'],[1000,'seg']];
     el.innerHTML = d ? u.map(([m,l]) => { const v=Math.floor(d/m); d-=v*m; return '<div><b>'+String(v).padStart(2,'0')+'</b><small>'+l+'</small></div>'; }).join('') : '<div style="padding:12px 18px"><b>¡Ya salió!</b></div>'; };

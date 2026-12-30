@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de partidos · Racing Club</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#0A1E3A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1E3A;--deep:#06121F;--cel:#6CB4EE;--blue:#2E7FC0;--soft:#EEF4FA;--line:#D5E2EF;--mut:#4A5F7A;--red:#D93B3B;--ok:#1F9D55}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--navy);font:16px/1.45 Outfit,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cel);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:4px solid var(--cel);padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;gap:12px}
+.top img{height:38px}.top b{font-size:17px;font-weight:800;letter-spacing:.3px}.top small{display:block;color:#b8cde4;font-size:12px;font-weight:500}
+.top .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.lnk{background:#ffffff1a;border:0;color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;text-decoration:none;min-height:38px;display:inline-flex;align-items:center}
+main{max-width:760px;margin:0 auto;padding:18px 16px 120px}
+h1{font-size:28px;font-weight:900;letter-spacing:-.5px;margin:6px 0 14px}h2{font-size:19px;margin:22px 0 10px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 1px 0 var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;border:0;background:var(--cel);color:var(--navy);font-weight:800;font-size:16px;text-decoration:none}
+.btn.dark{background:var(--navy);color:#fff}.btn.ghost{background:#fff;border:2px solid var(--line)}.btn.red{background:var(--red);color:#fff}.btn.w{width:100%}
+.mlist{display:grid;gap:10px}
+.mi{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:0;border-radius:16px;padding:14px;text-align:left;box-shadow:0 1px 0 var(--line)}
+.mi .d{font-weight:800;font-size:18px;line-height:1.1}.mi .d span{display:block;font-size:12px;color:var(--mut);font-weight:500}
+.mi .r{font-weight:700}.mi .r span{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.tag{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.tag.live{background:var(--red);color:#fff;animation:pl 1.4s infinite}.tag.done{background:var(--navy);color:#fff}
+@keyframes pl{50%{opacity:.6}}
+label.f{display:grid;gap:6px;font-weight:600;font-size:14px;margin-bottom:14px}
+label.f input,label.f select{min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:#fff;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:none;border-radius:999px;min-height:42px;font-weight:700;font-size:15px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--navy);box-shadow:0 1px 3px #0002}
+.tabs{position:sticky;top:62px;z-index:4;background:var(--soft);padding:8px 0;margin:0 0 6px}
+.sb{background:var(--navy);color:#fff;border-radius:20px;padding:18px 16px;text-align:center}
+.sb .t{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.sb .n{font-weight:700;font-size:15px;line-height:1.15}.sb .s{font-size:52px;font-weight:900;letter-spacing:-1px;line-height:1}
+.sb .clk{margin-top:10px;display:inline-flex;gap:8px;align-items:center;background:#ffffff1a;border-radius:999px;padding:6px 14px;font-weight:700}
+.sb .clk i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pl 1.4s infinite}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.act{border:0;border-radius:16px;background:#fff;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:700;font-size:14px;box-shadow:0 1px 0 var(--line);padding:8px}
+.act span{font-size:28px;line-height:1}.act.big{background:var(--cel)}.act.rv{background:#FBE7E7}
+.act:active{transform:scale(.97)}
+.feed{display:grid;gap:8px}
+.ev{display:grid;grid-template-columns:48px 30px minmax(0,1fr) auto;gap:8px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 1px 0 var(--line)}
+.ev b{font-weight:800;color:var(--blue)}.ev small{display:block;color:var(--mut);font-size:13px}
+.del{border:0;background:var(--soft);border-radius:999px;min-width:40px;min-height:40px;font-weight:800;color:var(--mut);padding:0 10px}
+.del.sure{background:var(--red);color:#fff}
+.pl{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:8px 10px;margin-bottom:8px;box-shadow:0 1px 0 var(--line)}
+.pl .no{font-size:22px;font-weight:900;color:var(--blue);text-align:center}.pl small{display:block;color:var(--mut);font-size:12px}
+.pl .seg{min-width:190px}.pl .seg button{min-height:36px;font-size:13px;padding:0 6px}
+.cnt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.cnt span{background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14px}
+th,td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--soft)}th{background:var(--navy);color:#fff;font-weight:700;font-size:12px}td:first-child,th:first-child{text-align:left;padding-left:12px}
+.tw{overflow-x:auto;border-radius:14px}
+dialog{border:0;border-radius:24px 24px 0 0;padding:0;width:100%;max-width:760px;margin:auto auto 0;max-height:86vh;color:var(--navy)}
+dialog::backdrop{background:#06121Fb3}
+.pk{padding:18px 16px max(20px,env(safe-area-inset-bottom))}
+.pk h3{font-size:22px;margin:0 0 4px}.pk .mn{display:flex;align-items:center;gap:10px;margin:10px 0 14px;font-weight:600}
+.pk .mn input{width:84px;min-height:44px;border:2px solid var(--line);border-radius:12px;text-align:center;font-size:18px;font-weight:800}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:52vh;overflow:auto}
+.pb{border:0;border-radius:14px;background:var(--soft);min-height:74px;padding:8px 4px;font-weight:700;font-size:13px;line-height:1.15}
+.pb b{display:block;font-size:24px;font-weight:900;color:var(--blue)}.pb.none{background:#fff;border:2px dashed var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:999px;padding:12px 20px;font-weight:600;z-index:20;box-shadow:0 10px 30px #0005;max-width:92vw;text-align:center}
+.toast.err{background:var(--red)}
+.empty{color:var(--mut);text-align:center;padding:24px 8px}
+.login{text-align:center;padding:50px 10px}.login img{width:110px}.login p{color:var(--mut);max-width:40ch;margin:10px auto 24px}
+.mock{background:#FFF4CC;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<header class="top">
+<img src="img/escudo.png" alt="">
+<div><b>Panel de partidos</b><small id="who">Racing Club Ibarra</small></div>
+<div class="sp"><a class="lnk" href="./#envivo" target="_blank" rel="noopener">Ver web</a><button class="lnk" id="out" hidden>Salir</button></div>
+</header>
+<main id="app"><p class="empty">Cargando…</p></main>
+<dialog id="pk"><div class="pk" id="pkb"></div></dialog>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/rdb.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app = $('app'), R = window.RDB;
+const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fmt = d => { if (!d) return '—'; const [y,m,dd] = d.split('-').map(Number); return dd + ' ' + MES[m-1]; };
+const TIPOS = { gol:['⚽','Gol'], golRival:['🥅','Gol del rival'], cambio:['🔁','Cambio'], ta:['🟨','Amarilla'], tr:['🟥','Roja'], ti:['🎯','Tiro al arco'], pe:['❌','Pase errado'], pb:['↘️','Pérdida de balón'], at:['🧤','Atajada'] };
+let J = [], P = {}, RAW = {}, user = null, view = { v: 'list' }, unsub = null, tick = null;
+
+function toast(msg, err) { const t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), err ? 4200 : 1800); }
+const fail = e => toast(/permission/i.test(String(e && (e.code || e.message))) ? 'Tu cuenta no tiene permiso para editar. Pide que la agreguen como editor.' : 'No se pudo guardar. Revisa tu conexión.', true);
+const W = p => p.catch(fail);
+const nm = id => P[id] ? P[id].nombre : '—';
+const num = id => P[id] ? P[id].numero : '';
+const match = id => RAW[id] ? R.toMatch(id, RAW[id]) : null;
+
+if (!R) { app.innerHTML = '<div class="login"><img src="img/escudo.png" alt=""><h1>Falta conectar Firebase</h1><p>El panel funcionará cuando se pegue la configuración de Firebase en <b>js/firebase-config.js</b>.</p></div>'; }
+else {
+  fetch('data.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(d => {
+    J = [...d.jugadores].sort((a,b) => a.numero - b.numero); for (const j of J) P[j.id] = j;
+    return R.init();
+  }).then(ok => {
+    if (!ok) { app.innerHTML = '<p class="empty">No se pudo conectar con la base de datos. Revisa tu conexión y recarga.</p>'; return; }
+    R.onUser(u => {
+      user = u; $('out').hidden = !u; $('who').textContent = u ? (u.email || 'Conectado') : 'Racing Club Ibarra';
+      if (unsub) { unsub(); unsub = null; }
+      if (!u) return renderLogin();
+      unsub = R.on('partidos', v => { RAW = v || {}; if (view.v !== 'form') render(); });
+    });
+  });
+  $('out').onclick = () => R.signOut();
+}
+
+function renderLogin() {
+  app.innerHTML = '<div class="login"><img src="img/escudo.png" alt=""><h1>Panel de partidos</h1><p>Anota en vivo los goles, cambios, tarjetas y estadísticas. Todo aparece al instante en la web.</p>'
+    + (R.mock ? '<div class="mock">Modo prueba: los datos se guardan solo en este navegador.</div>' : '')
+    + '<button class="btn dark" id="li">Entrar con Google</button></div>';
+  $('li').onclick = () => R.signIn().catch(() => toast('No se pudo iniciar sesión.', true));
+}
+
+function render() {
+  clearInterval(tick);
+  if (view.v === 'match' && RAW[view.id]) return renderMatch();
+  if (view.v === 'form') return renderForm();
+  view = { v: 'list' }; renderList();
+}
+
+function renderList() {
+  const ms = Object.keys(RAW).map(match).sort((a,b) => (b.fecha||'').localeCompare(a.fecha||''));
+  const tag = m => m.estado === 'envivo' ? '<span class="tag live">EN VIVO</span>' : m.estado === 'jugado' ? '<span class="tag done">' + m.gf + ' - ' + m.gc + '</span>' : '<span class="tag">Programado</span>';
+  app.innerHTML = (R.mock ? '<div class="mock">Modo prueba: los datos se guardan solo en este navegador.</div>' : '')
+    + '<h1>Partidos</h1><button class="btn w" id="nw">+ Nuevo partido</button><h2>Temporada 2027</h2><div class="mlist">'
+    + (ms.map(m => '<button class="mi" data-m="' + esc(m.id) + '"><div class="d">' + esc(fmt(m.fecha)) + '<span>' + esc(m.hora || '') + '</span></div><div class="r">' + (m.local ? 'vs ' : '@ ') + esc(m.rival) + '<span>' + esc([m.fase, m.cancha].filter(Boolean).join(' · ')) + '</span></div>' + tag(m) + '</button>').join('') || '<p class="empty">Aún no hay partidos. Crea el primero con el botón de arriba.</p>')
+    + '</div>';
+  $('nw').onclick = () => { view = { v: 'form' }; render(); };
+  app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const m = match(b.dataset.m); view = { v: 'match', id: b.dataset.m, tab: m.estado === 'programado' && !m.titulares.length ? 'al' : 'live' }; render(); scrollTo(0, 0); });
+}
+
+function renderForm() {
+  const r = view.id ? RAW[view.id] || {} : {}; let local = r.local !== false;
+  app.innerHTML = '<h1>' + (view.id ? 'Editar partido' : 'Nuevo partido') + '</h1><form class="card" id="fm">'
+    + '<label class="f">Rival<input name="rival" required value="' + esc(r.rival || '') + '" placeholder="Nombre del equipo rival"></label>'
+    + '<div class="two"><label class="f">Fecha<input type="date" name="fecha" required value="' + esc(r.fecha || '') + '"></label><label class="f">Hora<input type="time" name="hora" value="' + esc(r.hora || '') + '"></label></div>'
+    + '<label class="f">Cancha<input name="cancha" value="' + esc(r.cancha || '') + '" placeholder="Ej: Estadio de la Liga San Miguel"></label>'
+    + '<div class="two"><label class="f">Fase<input name="fase" value="' + esc(r.fase || 'Fecha 1') + '"></label><label class="f">Minutos por tiempo<input type="number" name="mt" min="10" max="60" value="' + esc(r.mt || 45) + '"></label></div>'
+    + '<div class="f" style="font-weight:600;font-size:14px;margin-bottom:6px">Condición</div><div class="seg" id="lc"><button type="button" data-l="1">Local</button><button type="button" data-l="0">Visitante</button></div>'
+    + '<div class="row"><button class="btn dark" type="submit">Guardar</button><button class="btn ghost" type="button" id="cn">Cancelar</button></div>'
+    + (view.id ? '<div class="row"><button class="btn red" type="button" id="dl">Eliminar partido</button></div>' : '') + '</form>';
+  const segs = () => $('lc').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.l === '1') === local));
+  segs(); $('lc').onclick = e => { const b = e.target.closest('button'); if (b) { local = b.dataset.l === '1'; segs(); } };
+  $('cn').onclick = () => { view = view.id ? { v: 'match', id: view.id, tab: 'live' } : { v: 'list' }; render(); };
+  if ($('dl')) { let sure = false; $('dl').onclick = () => { if (!sure) { sure = true; $('dl').textContent = 'Toca otra vez para eliminar'; return; } const id = view.id; view = { v: 'list' }; W(R.remove('partidos/' + id)).then(render); }; }
+  $('fm').onsubmit = e => {
+    e.preventDefault(); const f = new FormData(e.target);
+    const o = { rival: f.get('rival').trim(), fecha: f.get('fecha'), hora: f.get('hora'), cancha: f.get('cancha').trim(), fase: f.get('fase').trim(), mt: +f.get('mt') || 45, local };
+    const id = view.id || R.newKey();
+    const p = view.id ? R.update('partidos/' + id, o) : R.set('partidos/' + id, { ...o, estado: 'programado', reloj: { fase: 'PRE' } });
+    W(p.then(() => { toast('Partido guardado'); view = { v: 'match', id, tab: view.id ? 'live' : 'al' }; render(); }));
+  };
+}
+
+function header(m) {
+  return '<button class="lnk" style="background:#fff;color:var(--navy);box-shadow:0 1px 0 var(--line)" id="bk">← Partidos</button>'
+    + '<div class="tabs"><div class="seg" id="tb"><button data-t="al">Alineación</button><button data-t="live">En vivo</button><button data-t="st">Estadísticas</button></div></div>';
+}
+
+function renderMatch() {
+  const m = match(view.id), base = 'partidos/' + view.id;
+  app.innerHTML = header(m) + '<div id="body"></div>';
+  $('bk').onclick = () => { view = { v: 'list' }; render(); };
+  $('tb').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.t === view.tab); b.onclick = () => { view.tab = b.dataset.t; render(); }; });
+  const body = $('body');
+  if (view.tab === 'al') return lineup(m, body, base);
+  if (view.tab === 'st') return statsTab(m, body, base);
+  live(m, body, base);
+}
+
+function lineup(m, body, base) {
+  const conv = (RAW[view.id] || {}).conv || {};
+  const nT = m.titulares.length, nS = m.suplentes.length;
+  body.innerHTML = '<div class="cnt"><span>Titulares: ' + nT + '</span><span>Suplentes: ' + nS + '</span></div>'
+    + J.map(j => '<div class="pl"><div class="no">' + esc(j.numero) + '</div><div><b>' + esc(j.nombre) + '</b><small>' + esc(j.pos) + (j.lesionado ? ' · Lesionado' : '') + '</small></div><div class="seg" data-p="' + esc(j.id) + '">'
+      + [['t','Titular'],['s','Suplente'],['','No va']].map(([v,l]) => '<button data-v="' + v + '" aria-pressed="' + ((conv[j.id] || '') === v) + '">' + l + '</button>').join('') + '</div></div>').join('')
+    + '<div class="row"><button class="btn dark w" id="go">Listo, ir a En vivo →</button></div>'
+    + '<div class="row"><button class="btn ghost w" id="ed">Editar datos del partido</button></div>';
+  body.querySelectorAll('.seg[data-p]').forEach(s => s.onclick = e => { const b = e.target.closest('button'); if (!b) return; const v = b.dataset.v; W(R.set(base + '/conv/' + s.dataset.p, v || null)); });
+  $('go').onclick = () => { view.tab = 'live'; render(); scrollTo(0, 0); };
+  $('ed').onclick = () => { view = { v: 'form', id: view.id }; render(); };
+}
+
+function live(m, body, base) {
+  const rl = m.reloj || { fase: 'PRE' };
+  const next = { PRE: ['▶ Iniciar 1er tiempo', () => R.update(base, { estado: 'envivo', reloj: { fase: '1T', desde: R.TS() } })],
+    '1T': ['⏸ Terminar 1er tiempo', () => R.update(base + '/reloj', { fase: 'ET' })],
+    ET: ['▶ Iniciar 2do tiempo', () => R.update(base + '/reloj', { fase: '2T', desde: R.TS() })],
+    '2T': ['🏁 Finalizar partido', () => R.update(base, { estado: 'jugado', 'reloj/fase': 'FIN' })],
+    FIN: ['↺ Reabrir partido', () => R.update(base, { estado: 'envivo', 'reloj/fase': '2T' })] }[rl.fase] || ['▶ Iniciar', () => {}];
+  const rac = 'Racing', riv = m.rival;
+  body.innerHTML = '<div class="sb"><div class="t"><div class="n">' + esc(m.local ? rac : riv) + '</div><div class="s">' + (m.local ? m.gf + ' - ' + m.gc : m.gc + ' - ' + m.gf) + '</div><div class="n">' + esc(m.local ? riv : rac) + '</div></div>'
+    + '<div class="clk">' + (rl.fase === '1T' || rl.fase === '2T' ? '<i></i>' : '') + '<span id="ck"></span></div></div>'
+    + '<div class="row"><button class="btn ' + (rl.fase === 'FIN' ? 'ghost' : 'dark') + ' w" id="ph">' + next[0] + '</button></div>'
+    + '<div class="acts">'
+    + [['gol','big'],['golRival','rv'],['cambio',''],['ta',''],['tr',''],['ti',''],['pe',''],['pb',''],['at','']].map(([t,c]) => '<button class="act ' + c + '" data-a="' + t + '"><span>' + TIPOS[t][0] + '</span>' + (t === 'gol' ? 'Gol Racing' : TIPOS[t][1]) + '</button>').join('')
+    + '</div><h2>Minuto a minuto</h2><div class="feed" id="fd"></div>';
+  const clock = () => { const x = R.minuto(m); $('ck') && ($('ck').textContent = x.fase + ' · ' + x.txt); };
+  clock(); tick = setInterval(clock, 1000);
+  $('ph').onclick = () => W(next[1]());
+  const evs = [...m.ev].reverse();
+  $('fd').innerHTML = evs.map(e => {
+    const [ic, lb] = TIPOS[e.tipo] || ['•', e.tipo];
+    let tx = lb, sub = '';
+    if (e.tipo === 'gol') { tx = 'Gol de ' + nm(e.j); sub = e.a ? 'Asistencia: ' + nm(e.a) : 'Sin asistencia'; }
+    else if (e.tipo === 'golRival') tx = 'Gol de ' + m.rival;
+    else if (e.tipo === 'cambio') { tx = 'Entra ' + nm(e.entra); sub = 'Sale ' + nm(e.sale); }
+    else { sub = nm(e.j); }
+    return '<div class="ev"><b>' + esc(e.min) + '\'</b><span style="font-size:22px">' + ic + '</span><div>' + esc(tx) + '<small>' + esc(sub) + '</small></div><button class="del" data-k="' + esc(e.k) + '" aria-label="Borrar">✕</button></div>';
+  }).join('') || '<p class="empty">Aquí aparecerá cada acción que anotes.</p>';
+  $('fd').querySelectorAll('.del').forEach(b => b.onclick = () => { if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = '¿Borrar?'; setTimeout(() => { b.classList.remove('sure'); b.textContent = '✕'; }, 3000); return; } W(R.remove(base + '/ev/' + b.dataset.k)).then(() => toast('Borrado')); });
+  body.querySelectorAll('[data-a]').forEach(b => b.onclick = () => action(b.dataset.a, base));
+}
+
+async function action(t, base) {
+  const m = match(view.id); if (!m) return;
+  const onField = R.enCancha(m), conv = [...new Set([...m.titulares, ...m.suplentes])];
+  const everIn = new Set([...m.titulares, ...m.cambios.map(c => c.entra)]);
+  const bench = m.suplentes.filter(p => !everIn.has(p));
+  const all = J.map(j => j.id);
+  const field = onField.length ? onField : (conv.length ? conv : all);
+  const min0 = Math.max(1, R.minuto(m).min || 1);
+  const save = o => W(R.push(base + '/ev', { tipo: t, ...o, t: R.TS() })).then(() => toast(TIPOS[t][0] + ' Anotado'));
+  if (t === 'golRival') { const r = await pick('Gol de ' + m.rival, null, { min: min0, confirm: true }); if (r) save({ min: r.min }); return; }
+  if (t === 'gol') {
+    const a = await pick('⚽ ¿Quién hizo el gol?', field, { min: min0 }); if (!a) return;
+    const b = await pick('¿Quién dio la asistencia?', field.filter(p => p !== a.j), { min: a.min, none: 'Sin asistencia' }); if (!b) return;
+    return save({ min: b.min, j: a.j, a: b.j || '' });
+  }
+  if (t === 'cambio') {
+    const a = await pick('🔁 ¿Quién sale?', field, { min: min0 }); if (!a) return;
+    const b = await pick('¿Quién entra por ' + nm(a.j) + '?', bench.length ? bench : all.filter(p => !onField.includes(p) && p !== a.j), { min: a.min }); if (!b) return;
+    return save({ min: b.min, sale: a.j, entra: b.j });
+  }
+  let list = (t === 'ta' || t === 'tr') ? (conv.length ? conv : all) : field;
+  if (t === 'at') list = [...list].sort((x, y) => (P[y]?.pos === 'Portero') - (P[x]?.pos === 'Portero'));
+  const a = await pick(TIPOS[t][0] + ' ' + TIPOS[t][1] + ': ¿quién?', list, { min: min0 }); if (!a) return;
+  save({ min: a.min, j: a.j });
+}
+
+function pick(title, players, o) {
+  return new Promise(done => {
+    const d = $('pk'), b = $('pkb');
+    b.innerHTML = '<h3>' + esc(title) + '</h3><div class="mn">Minuto <input type="number" inputmode="numeric" id="pmn" min="0" max="130" value="' + esc(o.min) + '"></div>'
+      + (players ? '<div class="pg">' + (o.none ? '<button class="pb none" data-j="">' + esc(o.none) + '</button>' : '') + players.map(p => '<button class="pb" data-j="' + esc(p) + '"><b>' + esc(num(p)) + '</b>' + esc(nm(p)) + '</button>').join('') + '</div>' : '')
+      + '<div class="row">' + (o.confirm ? '<button class="btn dark" id="pok">Confirmar</button>' : '') + '<button class="btn ghost" id="pcl">Cancelar</button></div>';
+    let res = null;
+    const fin = r => { res = r; d.close(); };
+    const mn = () => Math.max(0, parseInt($('pmn').value, 10) || 0);
+    b.querySelectorAll('[data-j]').forEach(x => x.onclick = () => fin({ j: x.dataset.j, min: mn() }));
+    $('pcl').onclick = () => fin(null);
+    if ($('pok')) $('pok').onclick = () => fin({ min: mn() });
+    d.onclose = () => done(res);
+    d.onclick = e => { if (e.target === d) fin(null); };
+    d.showModal();
+  });
+}
+
+function statsTab(m, body, base) {
+  const ids = [...new Set([...m.titulares, ...m.suplentes, ...m.cambios.map(c => c.entra), ...m.ev.map(e => e.j).filter(Boolean)])].filter(id => P[id]).sort((a,b) => P[a].numero - P[b].numero);
+  const row = id => {
+    const c = t => m.ev.filter(e => e.tipo === t && e.j === id).length;
+    return { id, g: c('gol'), a: m.ev.filter(e => e.tipo === 'gol' && e.a === id).length, ta: c('ta'), tr: c('tr'), ti: c('ti'), pe: c('pe'), pb: c('pb'), at: c('at') };
+  };
+  const rows = ids.map(row), tot = k => rows.reduce((s, r) => s + r[k], 0);
+  body.innerHTML = '<div class="cnt"><span>⚽ ' + m.gf + ' goles</span><span>🎯 ' + tot('ti') + ' tiros</span><span>❌ ' + tot('pe') + ' pases errados</span><span>↘️ ' + tot('pb') + ' pérdidas</span></div>'
+    + '<div class="tw"><table><thead><tr><th>Jugador</th><th>⚽</th><th>🅰️</th><th>🟨</th><th>🟥</th><th>🎯</th><th>❌</th><th>↘️</th><th>🧤</th></tr></thead><tbody>'
+    + (rows.map(r => '<tr><td><b>' + esc(num(r.id)) + '</b> ' + esc(nm(r.id)) + '</td>' + ['g','a','ta','tr','ti','pe','pb','at'].map(k => '<td>' + (r[k] || '·') + '</td>').join('') + '</tr>').join('') || '<tr><td colspan="9" class="empty">Elige la alineación para ver las estadísticas por jugador.</td></tr>')
+    + '</tbody></table></div>'
+    + '<h2>Jugador del partido</h2><div class="card"><label class="f" style="margin:0">MVP<select id="mvp"><option value="">— Por votar —</option>' + ids.map(id => '<option value="' + esc(id) + '"' + (m.mvp === id ? ' selected' : '') + '>' + esc(num(id)) + ' · ' + esc(nm(id)) + '</option>').join('') + '</select></label></div>'
+    + '<div class="row"><button class="btn ghost w" id="ed">Editar datos del partido</button></div>';
+  $('mvp').onchange = e => W(R.set(base + '/mvp', e.target.value || null)).then(() => toast('MVP guardado'));
+  $('ed').onclick = () => { view = { v: 'form', id: view.id }; render(); };
+}
+}
+</script>
+</body>
+</html>
