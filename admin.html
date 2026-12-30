@@ -192,7 +192,7 @@ function lineup(m, body, base) {
     + J.map(j => '<div class="pl"><div class="no">' + esc(j.numero) + '</div><div><b>' + esc(j.nombre) + '</b><small>' + esc(j.pos) + (j.lesionado ? ' · Lesionado' : '') + '</small></div><div class="seg" data-p="' + esc(j.id) + '">'
       + [['t','Titular'],['s','Suplente'],['','No va']].map(([v,l]) => '<button data-v="' + v + '" aria-pressed="' + ((conv[j.id] || '') === v) + '">' + l + '</button>').join('') + '</div></div>').join('')
     + '<div class="row"><button class="btn dark w" id="go">Listo, ir a En vivo →</button></div>'
-    + '<div class="row"><button class="btn ghost w" id="ed">Editar datos del partido</button></div>';
+    + '<div class="row"><button class="btn ghost w" id="ed">✏️ Editar o eliminar partido</button></div>';
   body.querySelectorAll('.seg[data-p]').forEach(s => s.onclick = e => { const b = e.target.closest('button'); if (!b) return; const v = b.dataset.v; W(R.set(base + '/conv/' + s.dataset.p, v || null)); });
   $('go').onclick = () => { view.tab = 'live'; render(); scrollTo(0, 0); };
   $('ed').onclick = () => { view = { v: 'form', id: view.id }; render(); };
@@ -211,7 +211,7 @@ function live(m, body, base) {
     + '<div class="row"><button class="btn ' + (rl.fase === 'FIN' ? 'ghost' : 'dark') + ' w" id="ph">' + next[0] + '</button></div>'
     + '<div class="acts">'
     + [['gol','big'],['golRival','rv'],['cambio',''],['ta',''],['tr',''],['ti',''],['pe',''],['pb',''],['at','']].map(([t,c]) => '<button class="act ' + c + '" data-a="' + t + '"><span>' + TIPOS[t][0] + '</span>' + (t === 'gol' ? 'Gol Racing' : TIPOS[t][1]) + '</button>').join('')
-    + '</div><h2>Minuto a minuto</h2><div class="feed" id="fd"></div>';
+    + '</div><h2>Minuto a minuto</h2><div class="feed" id="fd"></div><div class="row"><button class="btn ghost w" id="ed">✏️ Editar o eliminar partido</button></div>';
   const clock = () => { const x = R.minuto(m); $('ck') && ($('ck').textContent = x.fase + ' · ' + x.txt); };
   clock(); tick = setInterval(clock, 1000);
   $('ph').onclick = () => W(next[1]());
@@ -227,6 +227,7 @@ function live(m, body, base) {
   }).join('') || '<p class="empty">Aquí aparecerá cada acción que anotes.</p>';
   $('fd').querySelectorAll('.del').forEach(b => b.onclick = () => { if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = '¿Borrar?'; setTimeout(() => { b.classList.remove('sure'); b.textContent = '✕'; }, 3000); return; } W(R.remove(base + '/ev/' + b.dataset.k)).then(() => toast('Borrado')); });
   body.querySelectorAll('[data-a]').forEach(b => b.onclick = () => action(b.dataset.a, base));
+  $('ed').onclick = () => { view = { v: 'form', id: view.id }; render(); };
 }
 
 async function action(t, base) {
@@ -285,7 +286,7 @@ function statsTab(m, body, base) {
     + (rows.map(r => '<tr><td><b>' + esc(num(r.id)) + '</b> ' + esc(nm(r.id)) + '</td>' + ['g','a','ta','tr','ti','pe','pb','at'].map(k => '<td>' + (r[k] || '·') + '</td>').join('') + '</tr>').join('') || '<tr><td colspan="9" class="empty">Elige la alineación para ver las estadísticas por jugador.</td></tr>')
     + '</tbody></table></div>'
     + '<h2>Jugador del partido</h2><div class="card"><label class="f" style="margin:0">MVP<select id="mvp"><option value="">— Por votar —</option>' + ids.map(id => '<option value="' + esc(id) + '"' + (m.mvp === id ? ' selected' : '') + '>' + esc(num(id)) + ' · ' + esc(nm(id)) + '</option>').join('') + '</select></label></div>'
-    + '<div class="row"><button class="btn ghost w" id="ed">Editar datos del partido</button></div>';
+    + '<div class="row"><button class="btn ghost w" id="ed">✏️ Editar o eliminar partido</button></div>';
   $('mvp').onchange = e => W(R.set(base + '/mvp', e.target.value || null)).then(() => toast('MVP guardado'));
   $('ed').onclick = () => { view = { v: 'form', id: view.id }; render(); };
 }
