@@ -85,7 +85,7 @@ dialog::backdrop{background:#06121Fb3}
 .pch[data-s]{cursor:pointer}.pch b{transition:transform .15s,box-shadow .15s}
 .pch.sel b{background:var(--cel);transform:scale(1.18);box-shadow:0 0 0 4px #fff,0 0 18px 6px #6CB4EEcc}
 .hint.on{color:var(--navy);font-weight:700;background:#fff;border-radius:12px;padding:8px 10px}
-.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fseg{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}.fseg::-webkit-scrollbar{display:none}.fseg button{flex:0 0 auto;min-width:86px;padding:0 14px;scroll-snap-align:start}
 .fgrid button{border:0;border-radius:12px;min-height:42px;background:#fff;font-weight:800;font-size:14px;color:var(--mut);box-shadow:0 1px 0 var(--line)}
 .fgrid button[aria-pressed=true]{background:var(--navy);color:#fff}
 .hint{color:var(--mut);font-size:13px;text-align:center;margin:8px 0 0}
@@ -105,8 +105,8 @@ dialog::backdrop{background:#06121Fb3}
 <main id="app"><p class="empty">Cargando…</p></main>
 <dialog id="pk"><div class="pk" id="pkb"></div></dialog>
 
-<script src="js/firebase-config.js?v=1798607830"></script>
-<script src="js/rdb.js?v=1798607830"></script>
+<script src="js/firebase-config.js?v=1798608158"></script>
+<script src="js/rdb.js?v=1798608158"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -225,7 +225,7 @@ function pitch(m, edit) {
 function lineup(m, body, base) {
   const conv = (RAW[view.id] || {}).conv || {};
   const nT = m.titulares.length, nS = m.suplentes.length, full = nT >= R.MAX_TIT;
-  body.innerHTML = '<h2 style="margin-top:6px">Formación</h2><div class="fgrid" id="fmn">' + Object.keys(R.FORMS).map(f => '<button data-f="' + f + '" aria-pressed="' + (m.form === f) + '">' + f + '</button>').join('') + '</div>'
+  body.innerHTML = '<h2 style="margin-top:6px">Formación</h2><div class="seg fseg" id="fmn">' + Object.keys(R.FORMS).map(f => '<button data-f="' + f + '" aria-pressed="' + (m.form === f) + '">' + f + '</button>').join('') + '</div>'
     + pitch(m, true) + (m.titulares.length ? '<p class="hint' + (selSlot !== null ? ' on' : '') + '">' + (selSlot !== null ? '👆 Ahora toca al jugador con quien intercambiarlo (o tócalo otra vez para cancelar).' : 'Toca un jugador y luego otro para intercambiarlos de posición.') + '</p>' : '')
     + '<div class="cnt" style="margin-top:14px"><span class="' + (nT === R.MAX_TIT ? 'okc' : '') + '">Titulares: ' + nT + '/' + R.MAX_TIT + '</span><span>Suplentes: ' + nS + '</span></div>'
     + J.map(j => '<div class="pl"><div class="no">' + esc(j.numero) + '</div><div><b>' + esc(j.nombre) + '</b><small>' + esc(j.pos) + (j.lesionado ? ' · Lesionado' : '') + '</small></div><div class="seg" data-p="' + esc(j.id) + '">'
@@ -235,6 +235,7 @@ function lineup(m, body, base) {
   body.querySelectorAll('.seg[data-p]').forEach(s => s.onclick = e => { const b = e.target.closest('button'); if (!b) return; const v = b.dataset.v;
     if (v === 't' && conv[s.dataset.p] !== 't' && m.titulares.length >= R.MAX_TIT) return toast('Ya tienes ' + R.MAX_TIT + ' titulares. Pasa uno a suplente primero.', true);
     W(R.set(base + '/conv/' + s.dataset.p, v || null)); });
+  { const on = $('fmn').querySelector('[aria-pressed=true]'); if (on) $('fmn').scrollLeft = on.offsetLeft - 8; }
   $('fmn').onclick = e => { const b = e.target.closest('button'); if (b) W(R.set(base + '/form', b.dataset.f)); };
   body.querySelectorAll('.pch[data-s]').forEach(c => c.onclick = () => {
     const i = +c.dataset.s;
