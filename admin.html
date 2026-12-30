@@ -82,7 +82,9 @@ dialog::backdrop{background:#06121Fb3}
 .pitch .pl-l{position:absolute;left:8px;right:8px;top:50%;border-top:2px solid #ffffff55}
 .prow{position:relative;display:flex;justify-content:space-evenly;gap:4px}
 .pch{display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;font-size:11px;font-weight:700;width:62px;text-align:center;line-height:1.1;text-shadow:0 1px 2px #0008;background:none;border:0;padding:0}
-.pch[data-s]{cursor:pointer}.pch[data-s]:active b{background:var(--cel)}
+.pch[data-s]{cursor:pointer}.pch b{transition:transform .15s,box-shadow .15s}
+.pch.sel b{background:var(--cel);transform:scale(1.18);box-shadow:0 0 0 4px #fff,0 0 18px 6px #6CB4EEcc}
+.hint.on{color:var(--navy);font-weight:700;background:#fff;border-radius:12px;padding:8px 10px}
 .fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .fgrid button{border:0;border-radius:12px;min-height:42px;background:#fff;font-weight:800;font-size:14px;color:var(--mut);box-shadow:0 1px 0 var(--line)}
 .fgrid button[aria-pressed=true]{background:var(--navy);color:#fff}
@@ -103,8 +105,8 @@ dialog::backdrop{background:#06121Fb3}
 <main id="app"><p class="empty">Cargando…</p></main>
 <dialog id="pk"><div class="pk" id="pkb"></div></dialog>
 
-<script src="js/firebase-config.js"></script>
-<script src="js/rdb.js"></script>
+<script src="js/firebase-config.js?v=1798607830"></script>
+<script src="js/rdb.js?v=1798607830"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -113,7 +115,7 @@ const app = $('app'), R = window.RDB;
 const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const fmt = d => { if (!d) return '—'; const [y,m,dd] = d.split('-').map(Number); return dd + ' ' + MES[m-1]; };
 const TIPOS = { gol:['⚽','Gol'], golRival:['🥅','Gol del rival'], cambio:['🔁','Cambio'], ta:['🟨','Amarilla'], tr:['🟥','Roja'], ti:['🎯','Tiro al arco'], pe:['❌','Pase errado'], pb:['↘️','Pérdida de balón'], at:['🧤','Atajada'] };
-let J = [], P = {}, RAW = {}, user = null, view = { v: 'list' }, unsub = null, tick = null;
+let J = [], P = {}, RAW = {}, user = null, view = { v: 'list' }, unsub = null, tick = null, selSlot = null;
 
 function toast(msg, err) { const t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), err ? 4200 : 1800); }
 const fail = e => toast(/permission/i.test(String(e && (e.code || e.message))) ? 'Tu cuenta no tiene permiso para editar. Pide que la agreguen como editor.' : 'No se pudo guardar. Revisa tu conexión.', true);
@@ -205,7 +207,7 @@ function renderMatch() {
   const m = match(view.id), base = 'partidos/' + view.id;
   app.innerHTML = header(m) + '<div id="body"></div>';
   $('bk').onclick = () => { view = { v: 'list' }; render(); };
-  $('tb').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.t === view.tab); b.onclick = () => { view.tab = b.dataset.t; render(); }; });
+  $('tb').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.t === view.tab); b.onclick = () => { view.tab = b.dataset.t; selSlot = null; render(); }; });
   const body = $('body');
   if (view.tab === 'al') return lineup(m, body, base);
   if (view.tab === 'st') return statsTab(m, body, base);
@@ -218,13 +220,13 @@ function pitch(m, edit) {
   // índice de cada casilla: portero 0, luego cada línea
   let k = 0; const idx = [[0]].concat(n.map(c => Array.from({ length: c }, () => ++k)));
   const rows = idx.map((ix, li) => ix.map((s, j) => ({ s, id: (lines[li] || [])[j] })));
-  return '<div class="pitch"><div class="pl-l"></div>' + rows.reverse().map(row => '<div class="prow">' + row.map(({ s, id }) => id ? '<button type="button" class="pch"' + (edit && ord[s] ? ' data-s="' + s + '"' : '') + '><b>' + esc(num(id)) + '</b>' + esc(short(id)) + '</button>' : '<span class="pch em"><b>' + (s < ord.length ? '✕' : '?') + '</b>' + (s < ord.length ? 'Expulsado' : '') + '</span>').join('') + '</div>').join('') + '</div>';
+  return '<div class="pitch"><div class="pl-l"></div>' + rows.reverse().map(row => '<div class="prow">' + row.map(({ s, id }) => id ? '<button type="button" class="pch' + (edit && selSlot === s ? ' sel' : '') + '"' + (edit && ord[s] ? ' data-s="' + s + '"' : '') + '><b>' + esc(num(id)) + '</b>' + esc(short(id)) + '</button>' : '<span class="pch em"><b>' + (s < ord.length ? '✕' : '?') + '</b>' + (s < ord.length ? 'Expulsado' : '') + '</span>').join('') + '</div>').join('') + '</div>';
 }
 function lineup(m, body, base) {
   const conv = (RAW[view.id] || {}).conv || {};
   const nT = m.titulares.length, nS = m.suplentes.length, full = nT >= R.MAX_TIT;
   body.innerHTML = '<h2 style="margin-top:6px">Formación</h2><div class="fgrid" id="fmn">' + Object.keys(R.FORMS).map(f => '<button data-f="' + f + '" aria-pressed="' + (m.form === f) + '">' + f + '</button>').join('') + '</div>'
-    + pitch(m, true) + (m.titulares.length ? '<p class="hint">Toca un jugador en la cancha para cambiarlo de posición.</p>' : '')
+    + pitch(m, true) + (m.titulares.length ? '<p class="hint' + (selSlot !== null ? ' on' : '') + '">' + (selSlot !== null ? '👆 Ahora toca al jugador con quien intercambiarlo (o tócalo otra vez para cancelar).' : 'Toca un jugador y luego otro para intercambiarlos de posición.') + '</p>' : '')
     + '<div class="cnt" style="margin-top:14px"><span class="' + (nT === R.MAX_TIT ? 'okc' : '') + '">Titulares: ' + nT + '/' + R.MAX_TIT + '</span><span>Suplentes: ' + nS + '</span></div>'
     + J.map(j => '<div class="pl"><div class="no">' + esc(j.numero) + '</div><div><b>' + esc(j.nombre) + '</b><small>' + esc(j.pos) + (j.lesionado ? ' · Lesionado' : '') + '</small></div><div class="seg" data-p="' + esc(j.id) + '">'
       + [['t','Titular'],['s','Suplente'],['','No va']].map(([v,l]) => '<button data-v="' + v + '" aria-pressed="' + ((conv[j.id] || '') === v) + '"' + (v === 't' && full && conv[j.id] !== 't' ? ' class="off"' : '') + '>' + l + '</button>').join('') + '</div></div>').join('')
@@ -234,11 +236,13 @@ function lineup(m, body, base) {
     if (v === 't' && conv[s.dataset.p] !== 't' && m.titulares.length >= R.MAX_TIT) return toast('Ya tienes ' + R.MAX_TIT + ' titulares. Pasa uno a suplente primero.', true);
     W(R.set(base + '/conv/' + s.dataset.p, v || null)); });
   $('fmn').onclick = e => { const b = e.target.closest('button'); if (b) W(R.set(base + '/form', b.dataset.f)); };
-  body.querySelectorAll('.pch[data-s]').forEach(c => c.onclick = async () => {
-    const ord = R.orden(m, P), i = +c.dataset.s, cur = ord[i];
-    const r = await pick('¿Quién juega en esta posición?', ord.filter(id => id !== cur), { min: 0, nomin: true }); if (!r || !r.j) return;
-    const k = ord.indexOf(r.j); ord[k] = cur; ord[i] = r.j;
-    W(R.set(base + '/slots', ord)).then(() => toast('Posición actualizada'));
+  body.querySelectorAll('.pch[data-s]').forEach(c => c.onclick = () => {
+    const i = +c.dataset.s;
+    if (selSlot === null) { selSlot = i; return render(); }
+    if (selSlot === i) { selSlot = null; return render(); }
+    const ord = R.orden(m, P), a = selSlot; selSlot = null;
+    [ord[a], ord[i]] = [ord[i], ord[a]];
+    W(R.set(base + '/slots', ord)).then(() => toast('Jugadores intercambiados'));
   });
   $('go').onclick = () => { view.tab = 'live'; render(); scrollTo(0, 0); };
   $('ed').onclick = () => { view = { v: 'form', id: view.id }; render(); };
