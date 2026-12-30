@@ -94,7 +94,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .live .lh span{color:#b8cde4;font-size:15px}
 .lsb{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;background:#0E2240;border:1px solid #1E3557;border-radius:22px;padding:22px 18px;text-align:center}
 .lsb .tm{font-weight:800;font-size:clamp(17px,3vw,24px);line-height:1.15}.lsb .tm img{display:block;width:54px;height:54px;object-fit:contain;margin:0 auto 8px}
-.lsb .tm .nc{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 8px;border-radius:50%;background:#ffffff1a;color:#cfe0f3;font-weight:900;font-size:18px}
+.lsb .tm .lnc{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 8px;border-radius:50%;background:#ffffff1a;color:#cfe0f3;font-weight:900;font-size:18px}
 .lsb .sc{font-size:clamp(54px,10vw,88px);font-weight:900;letter-spacing:-2px;line-height:1}
 .lsb .mn{grid-column:1/-1;color:var(--cel);font-weight:800;font-size:18px}
 .lgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:22px}
@@ -127,21 +127,17 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .lpt th{position:sticky;top:0;background:#0E2240;color:#b8cde4;font-weight:700;font-size:12px;padding:9px 4px}
 .lpt td{padding:9px 4px;text-align:center;border-top:1px solid #ffffff12}.lpt td:first-child,.lpt th:first-child{text-align:left;padding-left:8px}
 .lpt td:first-child b{color:var(--cel);margin-right:6px}.lpt .z{color:#ffffff40}
+.live .dot.fin{background:var(--cel);color:var(--navy)}
+dialog.msd{max-width:760px;width:calc(100% - 20px);max-height:92vh;background:#0A1E3A;color:#fff;overflow:auto}
+.msd .msb{padding:22px 16px 20px;border:0}.msd .close{position:sticky;top:10px;float:right;margin:10px 10px 0 0;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font-size:18px}
+.msd .lp{max-height:none}
+.vstats{margin-top:14px}
 .nav a.lv{color:#fff;background:#D93B3B}.nav a.lv::before{content:"● "}
 .V{background:#D93B3B}
 </style>
 <section class="live" id="envivo" hidden>
 <div class="wrap">
-<div class="lh"><span class="dot"><i></i>EN VIVO</span><span id="lvMeta"></span></div>
-<div class="lsb" id="lvSb"></div>
-<div class="ltabs" id="lvTabs" role="tablist"><button data-i="0" aria-selected="true">Minuto a minuto</button><button data-i="1">Alineación</button><button data-i="2">Jugadores</button><button data-i="3">Números</button></div>
-<div class="lsw" id="lvSw">
-<div class="lp"><div class="ltl" id="lvTl"></div></div>
-<div class="lp" id="lvAl"></div>
-<div class="lp" id="lvPl"></div>
-<div class="lp"><div class="lst" id="lvSt"></div></div>
-</div>
-<p class="lhint">Desliza para ver la alineación y las estadísticas de cada jugador →</p>
+<div id="lvRoot"></div>
 </div>
 </section>
 
@@ -274,6 +270,7 @@ dialog::backdrop{background:#06121Fcc}
 .close{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:22px}
 .db h4{font-size:17px;margin:0 0 6px}.db p,.db .g{margin:0 0 16px;color:var(--mut)}
 </style>
+<dialog id="ms" class="msd" aria-label="Estadísticas del partido"><button class="close" type="button" onclick="this.closest('dialog').close()" aria-label="Cerrar">✕</button><div class="live msb" id="msBody"></div></dialog>
 <dialog id="lb" aria-label="Foto ampliada">
 <div id="lbT"></div>
 <div class="lbbar"><button type="button" id="lbC" aria-label="Cerrar">✕</button><span id="lbN"></span><button type="button" id="lbD">⬇ Descargar</button></div>
@@ -529,7 +526,7 @@ function renderNext() {
 
 function card(m) {
   const pl = m.estado === 'jugado', r = pl ? res(m) : m.estado === 'envivo' ? 'V' : 'P';
-  return '<div class="fc"><small>'+esc(m.fase||'Liga San Miguel')+'</small><div class="d">'+esc(fmt(m.fecha))+' · '+esc(m.hora||'Hora por confirmar')+'</div><div class="t"><span>'+(m.local?'vs ':'@ ')+esc(m.rival)+'</span>'+(pl||r==='V'?'<b>'+esc(m.gf)+'-'+esc(m.gc)+'</b>':'')+'</div><div style="margin-top:12px"><span class="badge '+r+'">'+RN[r]+'</span></div></div>';
+  return '<div class="fc"'+(m.fb && m.estado!=='programado'?' data-ms="'+esc(m.id)+'" role="button" tabindex="0" style="cursor:pointer"':'')+'><small>'+esc(m.fase||'Liga San Miguel')+'</small><div class="d">'+esc(fmt(m.fecha))+' · '+esc(m.hora||'Hora por confirmar')+'</div><div class="t"><span>'+(m.local?'vs ':'@ ')+esc(m.rival)+'</span>'+(pl||r==='V'?'<b>'+esc(m.gf)+'-'+esc(m.gc)+'</b>':'')+'</div><div style="margin-top:12px"><span class="badge '+r+'">'+RN[r]+'</span></div></div>';
 }
 
 function renderMatches() {
@@ -543,7 +540,7 @@ function renderMatches() {
     const cb = (m.cambios||[]).map(c => '<li>🔁 '+esc(c.min)+'\' Entra '+esc(P[c.entra]?.nombre||'—')+' · sale '+esc(P[c.sale]?.nombre||'—')+'</li>').join('');
     const fotos = (m.fotos||[]).map(f => '<img src="'+esc(f)+'" alt="Foto del partido">').join('');
     return '<details class="match"><summary><div class="date">'+esc(fmt(m.fecha))+'<span>'+esc(m.hora||'Por confirmar')+'</span></div><div class="rival">'+(m.local?'vs ':'@ ')+esc(m.rival)+'<span>'+esc(m.fase||'')+' · '+esc(m.cancha)+'</span></div><div class="score">'+(pl||r==='V'?esc(m.gf)+' - '+esc(m.gc):'')+'<span class="badge '+r+'">'+RN[r]+'</span></div></summary>'
-      + (pl || r==='V' ? '<div class="detail"><div><h3>Goles de Racing</h3><ul>'+goles+'</ul></div>'+(tj?'<div><h3>Tarjetas</h3><ul>'+tj+'</ul></div>':'')+(cb?'<div><h3>Cambios</h3><ul>'+cb+'</ul></div>':'')+'<div><h3>Jugador del partido</h3>'+esc(P[m.mvp]?.nombre||(r==='V'?'Al final del partido':'Por votar'))+'</div>'+(fotos?'<div><h3>Fotos</h3><div class="thumbs">'+fotos+'</div></div>':'')+'</div>' : '<div class="detail"><div>Rival, hora y cancha se confirman con el calendario oficial de la liga.</div></div>')
+      + (pl || r==='V' ? '<div class="detail"><div><h3>Goles de Racing</h3><ul>'+goles+'</ul></div>'+(tj?'<div><h3>Tarjetas</h3><ul>'+tj+'</ul></div>':'')+(cb?'<div><h3>Cambios</h3><ul>'+cb+'</ul></div>':'')+'<div><h3>Jugador del partido</h3>'+esc(P[m.mvp]?.nombre||(r==='V'?'Al final del partido':'Por votar'))+'</div>'+(m.fb?'<div><a class="btn vstats" href="#" data-ms="'+esc(m.id)+'">📊 '+(r==='V'?'Ver en vivo':'Ver estadísticas completas')+'</a></div>':'')+(fotos?'<div><h3>Fotos</h3><div class="thumbs">'+fotos+'</div></div>':'')+'</div>' : '<div class="detail"><div>Rival, hora y cancha se confirman con el calendario oficial de la liga.</div></div>')
       + '</details>';
   }).join('');
 }
@@ -685,52 +682,83 @@ $('gPrev').addEventListener('click', () => step(-1)); $('gNext').addEventListene
 $('gal').addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 
 const TI = { gol:['⚽','Gol'], golRival:['🥅','Gol'], cambio:['🔁','Cambio'], ta:['🟨','Tarjeta amarilla'], tr:['🟥','Tarjeta roja'], ti:['🎯','Tiro al arco'], pe:['❌','Pase errado'], pb:['↘️','Pérdida de balón'], at:['🧤','Atajada'] };
-(() => { const sw = $('lvSw'), tabs = $('lvTabs'); if (!sw) return;
-  const mark = i => tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', +b.dataset.i === i));
-  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sw.scrollTo({ left: +b.dataset.i * (sw.clientWidth + 18), behavior: 'smooth' }); mark(+b.dataset.i); } });
-  let t; sw.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => mark(Math.round(sw.scrollLeft / (sw.clientWidth + 18))), 60); }, { passive: true });
-})();
-function renderLive() {
-  const m = (D.partidos||[]).find(x => x.estado === 'envivo' && x.fb);
-  $('envivo').hidden = $('navLive').hidden = !m; clearInterval(window.__lt);
-  if (!m) return;
+function matchHTML(m, live) {
   const nm = id => P[id]?.nombre || '—';
-  $('lvMeta').textContent = [m.fase, m.cancha].filter(Boolean).join(' · ');
-  const rac = '<div class="tm"><img src="img/escudo.png" alt="">Racing Club</div>', riv = '<div class="tm">'+(/^data:image\//.test(m.escudo||'') ? '<img src="'+esc(m.escudo)+'" alt="">' : '<span class="nc">'+esc(m.rival.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())+'</span>')+esc(m.rival)+'</div>';
-  const clock = () => { const x = RDB.minuto(m); const el = $('lvMin'); if (el) el.textContent = x.fase + ' · ' + x.txt; };
-  $('lvSb').innerHTML = (m.local ? rac : riv) + '<div class="sc">'+(m.local ? m.gf+' - '+m.gc : m.gc+' - '+m.gf)+'</div>' + (m.local ? riv : rac) + '<div class="mn" id="lvMin"></div>';
-  clock(); window.__lt = setInterval(clock, 1000);
-  $('lvTl').innerHTML = [...m.ev].reverse().map(e => {
+  const cnt = (t, id) => m.ev.filter(e => e.tipo === t && e.j === id).length;
+  const asis = id => m.ev.filter(e => e.tipo === 'gol' && e.a === id).length;
+  const badges = id => { let b = ''; const g = cnt('gol', id); if (g) b += '⚽'.repeat(g); const a = asis(id); if (a) b += ' 🅰️'.repeat(a); if (cnt('ta', id)) b += ' 🟨'; if (cnt('tr', id)) b += ' 🟥'; return b; };
+  const short = id => { const n = (P[id]?.nombre || '').split(' '); return n.length > 1 ? n[n.length - 1] : n[0]; };
+  const ORD = {Portero:0, Defensa:1, Mediocampista:2, Delantero:3};
+  const sortP = arr => arr.filter(id => P[id]).sort((a,b) => (ORD[P[a].pos] ?? 9) - (ORD[P[b].pos] ?? 9) || P[a].numero - P[b].numero);
+  const inMin = id => m.cambios.find(c => c.entra === id), outMin = id => m.cambios.find(c => c.sale === id);
+  const row = (id, note) => '<div class="lpr"><b>'+esc(P[id].numero)+'</b><span>'+esc(P[id].nombre)+'<small>'+esc(P[id].pos)+(note?' · '+esc(note):'')+'</small></span><i>'+badges(id)+'</i></div>';
+  // marcador
+  const crest = /^data:image\//.test(m.escudo||'') ? '<img src="'+esc(m.escudo)+'" alt="">' : '<span class="lnc">'+esc(m.rival.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())+'</span>';
+  const rac = '<div class="tm"><img src="img/escudo.png" alt="">Racing Club</div>', riv = '<div class="tm">'+crest+esc(m.rival)+'</div>';
+  const fin = m.estado === 'jugado', r = fin ? (m.gf > m.gc ? 'Ganado' : m.gf < m.gc ? 'Perdido' : 'Empate') : '';
+  const head = live ? '<div class="lh"><span class="dot"><i></i>EN VIVO</span><span>'+esc([m.fase, m.cancha].filter(Boolean).join(' · '))+'</span></div>'
+    : '<div class="lh"><span class="dot fin">FINAL</span><span>'+esc([fmt(m.fecha) + (m.hora ? ' · ' + m.hora : ''), m.fase, m.cancha].filter(Boolean).join(' · '))+'</span></div>';
+  const sb = '<div class="lsb">' + (m.local ? rac : riv) + '<div class="sc">'+(m.local ? m.gf+' - '+m.gc : m.gc+' - '+m.gf)+'</div>' + (m.local ? riv : rac)
+    + '<div class="mn lmn">'+(fin ? esc(r) + (m.mvp && P[m.mvp] ? ' · ⭐ MVP: ' + esc(P[m.mvp].nombre) : '') : '')+'</div></div>';
+  // minuto a minuto
+  const tl = [...m.ev].reverse().map(e => {
     const [ic, lb] = TI[e.tipo] || ['•', e.tipo]; let t = lb, sub = '';
     if (e.tipo === 'gol') { t = '¡Gol de Racing! ' + nm(e.j); sub = e.a ? 'Asistencia de ' + nm(e.a) : ''; }
     else if (e.tipo === 'golRival') t = 'Gol de ' + m.rival;
     else if (e.tipo === 'cambio') { t = 'Entra ' + nm(e.entra); sub = 'Sale ' + nm(e.sale); }
     else sub = nm(e.j);
     return '<div><b>'+esc(e.min)+'\'</b><span>'+ic+'</span><span>'+esc(t)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></div>';
-  }).join('') || '<p class="empty">El partido está por empezar.</p>';
+  }).join('') || '<p class="empty">'+(live ? 'El partido está por empezar.' : 'No se anotaron acciones en este partido.')+'</p>';
+  // alineación
   const on = RDB.enCancha(m).filter(id => P[id]);
-  const cnt = (t, id) => m.ev.filter(e => e.tipo === t && e.j === id).length;
-  const badges = id => { let b = ''; const g = cnt('gol', id); if (g) b += '⚽'.repeat(g); const a = m.ev.filter(e => e.tipo === 'gol' && e.a === id).length; if (a) b += ' 🅰️'.repeat(a); if (cnt('ta', id)) b += ' 🟨'; if (cnt('tr', id)) b += ' 🟥'; return b; };
-  const inMin = id => m.cambios.find(c => c.entra === id), outMin = id => m.cambios.find(c => c.sale === id);
-  const ORD = {Portero:0, Defensa:1, Mediocampista:2, Delantero:3};
-  const sortP = arr => arr.filter(id => P[id]).sort((a,b) => (ORD[P[a].pos] ?? 9) - (ORD[P[b].pos] ?? 9) || P[a].numero - P[b].numero);
-  const row = (id, note) => '<div class="lpr"><b>'+esc(P[id].numero)+'</b><span>'+esc(P[id].nombre)+'<small>'+esc(P[id].pos)+(note?' · '+esc(note):'')+'</small></span><i>'+badges(id)+'</i></div>';
   const out = [...new Set(m.cambios.map(c => c.sale).concat(m.tarjetas.filter(t => t.c === 'tr').map(t => t.j)))].filter(id => P[id] && !on.includes(id));
   const bench = m.suplentes.filter(id => P[id] && !on.includes(id) && !out.includes(id));
-  const short = id => { const n = (P[id]?.nombre || '').split(' '); return n.length > 1 ? n[n.length - 1] : n[0]; };
-  const pitchH = m.titulares.length ? '<h4>Formación '+esc(m.form)+'</h4><div class="lpitch"><i></i>' + RDB.lineas(m, P).slice().reverse().map(r => '<div class="lprow">' + r.map(id => id ? '<span class="lpch"><b>'+esc(P[id].numero)+'</b>'+esc(short(id))+(badges(id)?'<em>'+badges(id)+'</em>':'')+'</span>' : '<span class="lpch x"><b>✕</b>Expulsado</span>').join('') + '</div>').join('') + '</div>' : '';
-  $('lvAl').innerHTML = '<div class="lal">' + pitchH + (on.length ? '<h4>En la cancha · '+on.length+'</h4>' + sortP(on).map(id => row(id, inMin(id) ? '🔁 Entró al '+inMin(id).min+'\'' : '')).join('') : '<p class="empty">Alineación por confirmar.</p>')
+  const pitch = m.titulares.length ? '<h4>Formación '+esc(m.form)+(fin ? ' · al final del partido' : '')+'</h4><div class="lpitch"><i></i>' + RDB.lineas(m, P).slice().reverse().map(rw => '<div class="lprow">' + rw.map(id => id ? '<span class="lpch"><b>'+esc(P[id].numero)+'</b>'+esc(short(id))+(badges(id)?'<em>'+badges(id)+'</em>':'')+'</span>' : '<span class="lpch x"><b>✕</b>Expulsado</span>').join('') + '</div>').join('') + '</div>' : '';
+  const al = '<div class="lal">' + pitch + (on.length ? '<h4>'+(fin ? 'Terminaron en la cancha' : 'En la cancha')+' · '+on.length+'</h4>' + sortP(on).map(id => row(id, inMin(id) ? '🔁 Entró al '+inMin(id).min+'\'' : '')).join('') : '<p class="empty">Alineación por confirmar.</p>')
     + (out.length ? '<h4>Salieron</h4>' + sortP(out).map(id => row(id, outMin(id) ? 'Salió al '+outMin(id).min+'\'' : 'Expulsado')).join('') : '')
-    + (bench.length ? '<h4>Suplentes</h4>' + sortP(bench).map(id => row(id, '')).join('') : '') + '</div>';
+    + (bench.length ? '<h4>Suplentes'+(fin ? ' sin jugar' : '')+'</h4>' + sortP(bench).map(id => row(id, '')).join('') : '') + '</div>';
+  // jugadores
   const ids = sortP([...new Set([...m.titulares, ...m.suplentes, ...m.cambios.map(c => c.entra), ...m.ev.map(e => e.j).filter(Boolean)])]);
   const K = ['gol','a','ta','tr','ti','pe','pb','at'];
-  const val = (id, k) => k === 'a' ? m.ev.filter(e => e.tipo === 'gol' && e.a === id).length : cnt(k, id);
-  $('lvPl').innerHTML = ids.length ? '<table class="lpt"><thead><tr><th>Jugador</th><th title="Goles">⚽</th><th title="Asistencias">🅰️</th><th title="Amarillas">🟨</th><th title="Rojas">🟥</th><th title="Tiros al arco">🎯</th><th title="Pases errados">❌</th><th title="Pérdidas">↘️</th><th title="Atajadas">🧤</th></tr></thead><tbody>'
-    + ids.map(id => '<tr><td><b>'+esc(P[id].numero)+'</b>'+esc(P[id].nombre)+'</td>' + K.map(k => { const v = val(id, k); return '<td'+(v?'':' class="z"')+'>'+(v||'·')+'</td>'; }).join('') + '</tr>').join('') + '</tbody></table>'
+  const val = (id, k) => k === 'a' ? asis(id) : cnt(k, id);
+  const pl = ids.length ? '<table class="lpt"><thead><tr><th>Jugador</th><th title="Goles">⚽</th><th title="Asistencias">🅰️</th><th title="Amarillas">🟨</th><th title="Rojas">🟥</th><th title="Tiros al arco">🎯</th><th title="Pases errados">❌</th><th title="Pérdidas">↘️</th><th title="Atajadas">🧤</th></tr></thead><tbody>'
+    + ids.map(id => '<tr><td><b>'+esc(P[id].numero)+'</b>'+esc(P[id].nombre)+(m.mvp === id ? ' ⭐' : '')+'</td>' + K.map(k => { const v = val(id, k); return '<td'+(v?'':' class="z"')+'>'+(v||'·')+'</td>'; }).join('') + '</tr>').join('') + '</tbody></table>'
     : '<p class="empty">Las estadísticas por jugador aparecen cuando se confirma la alineación.</p>';
+  // números
   const c = t => m.ev.filter(e => e.tipo === t).length;
-  $('lvSt').innerHTML = [[m.gf,'Goles'],[c('ti'),'Tiros al arco'],[c('pe'),'Pases errados'],[c('pb'),'Pérdidas'],[c('ta'),'Amarillas'],[c('tr'),'Rojas']].map(([v,l]) => '<div><strong>'+v+'</strong><span>'+l+'</span></div>').join('');
+  const st = '<div class="lst">' + [[m.gf,'Goles'],[m.gc,'Goles en contra'],[c('ti'),'Tiros al arco'],[c('at'),'Atajadas'],[c('pe'),'Pases errados'],[c('pb'),'Pérdidas'],[c('ta'),'Amarillas'],[c('tr'),'Rojas'],[m.cambios.length,'Cambios']].map(([v,l]) => '<div><strong>'+v+'</strong><span>'+l+'</span></div>').join('') + '</div>';
+  return head + sb
+    + '<div class="ltabs" role="tablist"><button data-i="0" aria-selected="true">Minuto a minuto</button><button data-i="1">Alineación</button><button data-i="2">Jugadores</button><button data-i="3">Números</button></div>'
+    + '<div class="lsw"><div class="lp"><div class="ltl">'+tl+'</div></div><div class="lp">'+al+'</div><div class="lp">'+pl+'</div><div class="lp">'+st+'</div></div>'
+    + '<p class="lhint">Desliza para ver la alineación y las estadísticas de cada jugador →</p>';
 }
+function bindTabs(root, start) {
+  const sw = root.querySelector('.lsw'), tabs = root.querySelector('.ltabs'), w = () => sw.clientWidth + 18;
+  const mark = i => tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', +b.dataset.i === i));
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sw.scrollTo({ left: +b.dataset.i * w(), behavior: 'smooth' }); mark(+b.dataset.i); } });
+  let t; sw.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => mark(Math.round(sw.scrollLeft / w())), 60); }, { passive: true });
+  if (start) { sw.scrollLeft = start * w(); mark(start); }
+}
+const tabIdx = root => { const sw = root.querySelector('.lsw'); return sw ? Math.round(sw.scrollLeft / (sw.clientWidth + 18)) : 0; };
+function renderLive() {
+  const m = (D.partidos||[]).find(x => x.estado === 'envivo' && x.fb), root = $('lvRoot');
+  $('envivo').hidden = $('navLive').hidden = !m; clearInterval(window.__lt);
+  if (!m) { root.innerHTML = ''; return; }
+  const keep = tabIdx(root), y = [...root.querySelectorAll('.lp')].map(p => p.scrollTop);
+  root.innerHTML = matchHTML(m, true); bindTabs(root, keep);
+  root.querySelectorAll('.lp').forEach((p, i) => { p.scrollTop = y[i] || 0; });
+  const clock = () => { const x = RDB.minuto(m), el = root.querySelector('.lmn'); if (el) el.textContent = x.fase + ' · ' + x.txt; };
+  clock(); window.__lt = setInterval(clock, 1000);
+  if ($('ms').open && $('ms').dataset.id === m.id) openStats(m.id, true);
+}
+function openStats(id, refresh) {
+  const m = (D.partidos||[]).find(x => x.id === id); if (!m) return;
+  if (m.estado === 'envivo' && !refresh) { $('ms').close(); $('envivo').scrollIntoView({ behavior: 'smooth' }); return; }
+  const body = $('msBody'), keep = refresh ? tabIdx(body) : 0;
+  body.innerHTML = matchHTML(m, m.estado === 'envivo'); bindTabs(body, keep);
+  $('ms').dataset.id = id; if (!$('ms').open) $('ms').showModal();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-ms]'); if (b) { e.preventDefault(); openStats(b.dataset.ms); } });
 
 fetch('data.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(d => {
   D = d; for (const j of D.jugadores) P[j.id] = j;

@@ -156,7 +156,7 @@ function renderList() {
     + (ms.map(m => '<button class="mi" data-m="' + esc(m.id) + '"><div class="d">' + esc(fmt(m.fecha)) + '<span>' + esc(m.hora || '') + '</span></div><div class="r">' + (m.escudo ? '<img class="lic" src="' + esc(m.escudo) + '" alt="">' : '') + (m.local ? 'vs ' : '@ ') + esc(m.rival) + '<span>' + esc([m.fase, m.cancha].filter(Boolean).join(' · ')) + '</span></div>' + tag(m) + '</button>').join('') || '<p class="empty">Aún no hay partidos. Crea el primero con el botón de arriba.</p>')
     + '</div>';
   $('nw').onclick = () => { view = { v: 'form' }; render(); };
-  app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const m = match(b.dataset.m); view = { v: 'match', id: b.dataset.m, tab: m.estado === 'programado' && !m.titulares.length ? 'al' : 'live' }; render(); scrollTo(0, 0); });
+  app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const m = match(b.dataset.m); view = { v: 'match', id: b.dataset.m, tab: m.estado === 'programado' && !m.titulares.length ? 'al' : m.estado === 'jugado' ? 'st' : 'live' }; render(); scrollTo(0, 0); });
 }
 
 function renderForm() {
